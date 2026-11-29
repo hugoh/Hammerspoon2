@@ -141,6 +141,34 @@ import JavaScriptCoreExtras
     /// ```
     @objc var onOpenFile: JSFunction? { get set }
 
+    /// {((reason: "quit" | "reload") => void) | null} Called when Hammerspoon 2 is about to quit, or
+    /// to reload your config, or null to remove it. `reason` says which. It's Hammerspoon 1's
+    /// `hs.shutdownCallback`. If "Relaunch app on config reload" is turned on in the Advanced tab of
+    /// Settings, a reload quits and relaunches Hammerspoon 2, so `reason` is `"quit"` then.
+    ///
+    /// It runs on the main thread, before any module is shut down, so everything in `hs` still
+    /// works in it. Hammerspoon 2 waits until it returns, so keep it short. Nothing asynchronous
+    /// outlives it: timers, Promises and `fetch()` requests are discarded with the rest of your
+    /// config, and a process started with `hs.task` is terminated when its module shuts down, just
+    /// after the callback returns. To run a command to completion, wait for it with
+    /// `task.waitUntilExit()`.
+    ///
+    /// An error in it is logged and doesn't stop Hammerspoon 2 from shutting down. It's called at
+    /// most once, and `hs.reload()` does nothing inside it. It isn't called if Hammerspoon 2 crashes
+    /// or is killed.
+    /// - Example:
+    /// ```js
+    /// hs.onShutdown = (reason) => {
+    ///     console.log(`Hammerspoon 2 is shutting down: ${reason}`)
+    ///     // Run a command to completion before everything is torn down
+    ///     hs.task.new("/usr/bin/say", ["goodbye"]).start().waitUntilExit()
+    /// }
+    ///
+    /// // Remove it again
+    /// hs.onShutdown = null
+    /// ```
+    @objc var onShutdown: JSFunction? { get set }
+
     /// {number} How long, in seconds, an Accessibility request waits for an application to
     /// answer before giving up, or 0 for the macOS default (about 6 seconds). This affects
     /// everything that uses Accessibility, e.g. `hs.window`, `hs.application`, `hs.ax` and
@@ -226,6 +254,14 @@ import JavaScriptCoreExtras
     @objc var spoons: HSSpoonsModule { get }
 }
 
+/// Why a JS context is being torn down, passed to `hs.onShutdown`
+enum ShutdownReason: String {
+    /// The app is quitting
+    case quit
+    /// The config is being reloaded into a fresh context
+    case reload
+}
+
 @_documentation(visibility: private)
 @objc class ModuleRoot: NSObject, ModuleRootAPI {
     let engineID: UUID
@@ -241,6 +277,11 @@ import JavaScriptCoreExtras
 
     private var _onRelaunch: JSCallback?
     private var _onOpenFile: JSCallback?
+    private var _onShutdown: JSCallback?
+
+    // True while hs.onShutdown runs, so a hs.reload() in it can be refused instead of starting
+    // another teardown of the context that's being torn down
+    private var isCallingOnShutdown = false
 
     /// The updater `hs.checkForUpdates()` uses. Fetched only when it's called, so creating a
     /// ModuleRoot (e.g. in tests) doesn't start Sparkle's updater.
@@ -317,6 +358,8 @@ import JavaScriptCoreExtras
         _onRelaunch = nil
         _onOpenFile?.detach(from: self)
         _onOpenFile = nil
+        _onShutdown?.detach(from: self)
+        _onShutdown = nil
 
         // The timeout is process-wide, so a reloaded config that no longer sets it gets the default
         MainActor.assumeIsolated { AXMessagingTimeout.reset() }
@@ -331,6 +374,10 @@ import JavaScriptCoreExtras
 
     // Core
     @objc func reload() {
+        guard !isCallingOnShutdown else {
+            AKWarning("hs.reload() ignored: Hammerspoon 2 is already shutting down")
+            return
+        }
         do {
             try ManagerManager.shared.reload()
         } catch {
@@ -420,6 +467,34 @@ import JavaScriptCoreExtras
     func callOnOpenFile(_ path: String) -> Bool {
         guard let callback = _onOpenFile?.value else { return false }
         callback.call(withArguments: [path])
+        return true
+    }
+
+    // MARK: - Shutdown
+    @objc var onShutdown: JSValue? {
+        get { _onShutdown?.value }
+        set {
+            _onShutdown?.detach(from: self)
+            _onShutdown = nil
+            guard let newValue, !newValue.isNull, !newValue.isUndefined else { return }
+            _onShutdown = JSCallback(value: newValue, owner: self)
+        }
+    }
+
+    /// Calls `hs.onShutdown`, if it's set
+    ///
+    /// The callback is removed before it's called, so it runs at most once, and `hs.reload()` is
+    /// refused while it runs. The engine calls this before it shuts any module down.
+    /// - Parameter reason: Why the engine is being torn down
+    /// - Returns: `true` if there was a callback to call, whether or not it threw
+    @discardableResult
+    func callOnShutdown(reason: ShutdownReason) -> Bool {
+        guard let callback = _onShutdown?.value else { return false }
+        _onShutdown?.detach(from: self)
+        _onShutdown = nil
+        isCallingOnShutdown = true
+        defer { isCallingOnShutdown = false }
+        callback.call(withArguments: [reason.rawValue])
         return true
     }
 

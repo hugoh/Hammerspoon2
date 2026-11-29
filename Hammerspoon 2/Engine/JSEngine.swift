@@ -89,8 +89,12 @@ class JSEngine {
         }
     }
 
-    private func deleteContext() {
+    private func deleteContext(reason: ShutdownReason) {
         AKDebug("Destroying JSContext: \(id)")
+
+        // First, while everything is still working, so the callback can use any module,
+        // fetch() and the settings
+        moduleRoot?.callOnShutdown(reason: reason)
 
         SettingsManager.shared.removeAllDelegates()
         memoryPressureCollector = nil
@@ -239,7 +243,7 @@ extension JSEngine: JSEngineProtocol {
     func resetContext() throws {
         if hasContext() {
             AKGarbage("resetContext()")
-            deleteContext()
+            deleteContext(reason: .reload)
         }
         try createContext()
     }
@@ -250,7 +254,7 @@ extension JSEngine: JSEngineProtocol {
 
     func shutdown() {
         guard hasContext() else { return }
-        deleteContext()
+        deleteContext(reason: .quit)
     }
 
     /// Creates a Promise that wraps an async operation
