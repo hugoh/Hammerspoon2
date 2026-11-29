@@ -151,7 +151,11 @@ import JavaScriptCoreExtras
     /// outlives it: timers, Promises and `fetch()` requests are discarded with the rest of your
     /// config, and a process started with `hs.task` is terminated when its module shuts down, just
     /// after the callback returns. To run a command to completion, wait for it with
-    /// `task.waitUntilExit()`.
+    /// `task.waitForExit(seconds)`, which gives up after the time you give it.
+    ///
+    /// JavaScript in it that runs for more than 5 seconds is stopped, and a warning is logged. That
+    /// can't interrupt a call that's blocked, e.g. `task.waitUntilExit()` on a command that never
+    /// finishes, which would stop Hammerspoon 2 from quitting or reloading: use `waitForExit()`.
     ///
     /// An error in it is logged and doesn't stop Hammerspoon 2 from shutting down. It's called at
     /// most once, and `hs.reload()` does nothing inside it. It isn't called if Hammerspoon 2 crashes
@@ -161,7 +165,8 @@ import JavaScriptCoreExtras
     /// hs.onShutdown = (reason) => {
     ///     console.log(`Hammerspoon 2 is shutting down: ${reason}`)
     ///     // Run a command to completion before everything is torn down
-    ///     hs.task.new("/usr/bin/say", ["goodbye"]).start().waitUntilExit()
+    ///     // (the time limit is in case it hangs)
+    ///     hs.task.create("/usr/bin/say", ["goodbye"]).start().waitForExit(3)
     /// }
     ///
     /// // Remove it again
@@ -277,6 +282,9 @@ enum ShutdownReason: String {
 
     private var _onRelaunch: JSCallback?
     private var _onOpenFile: JSCallback?
+    /// How long `hs.onShutdown`'s JavaScript may run, in seconds
+    static let onShutdownTimeLimit: TimeInterval = 5
+
     private var _onShutdown: JSCallback?
 
     // True while hs.onShutdown runs, so a hs.reload() in it can be refused instead of starting
@@ -485,16 +493,23 @@ enum ShutdownReason: String {
     ///
     /// The callback is removed before it's called, so it runs at most once, and `hs.reload()` is
     /// refused while it runs. The engine calls this before it shuts any module down.
-    /// - Parameter reason: Why the engine is being torn down
-    /// - Returns: `true` if there was a callback to call, whether or not it threw
+    /// - Parameters:
+    ///   - reason: Why the engine is being torn down
+    ///   - timeLimit: How long the callback's JavaScript may run before it's stopped, in seconds
+    /// - Returns: `true` if there was a callback to call, whether or not it threw or was stopped
     @discardableResult
-    func callOnShutdown(reason: ShutdownReason) -> Bool {
+    func callOnShutdown(reason: ShutdownReason, timeLimit: TimeInterval = ModuleRoot.onShutdownTimeLimit) -> Bool {
         guard let callback = _onShutdown?.value else { return false }
         _onShutdown?.detach(from: self)
         _onShutdown = nil
         isCallingOnShutdown = true
         defer { isCallingOnShutdown = false }
-        callback.call(withArguments: [reason.rawValue])
+        let stopped = JSExecutionTimeLimit.run(limit: timeLimit, in: callback.context) {
+            callback.call(withArguments: [reason.rawValue])
+        }
+        if stopped {
+            AKWarning("hs.onShutdown was stopped because it ran for more than \(timeLimit) seconds")
+        }
         return true
     }
 

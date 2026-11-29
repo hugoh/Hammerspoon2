@@ -69,6 +69,19 @@ import JavaScriptCoreExtras
     /// ```
     @objc func waitUntilExit()
 
+    /// Wait for the task to complete (blocking), for at most the given time
+    /// - Parameter timeout: The most time to wait, in seconds. Anything that isn't a positive number doesn't wait
+    /// - Returns: `true` if the task isn't running any more, `false` if it was still running when the time ran out
+    /// - Note: Prefer this to `waitUntilExit()` where a task that never finishes would be a problem, e.g. in `hs.onShutdown`
+    /// - Example:
+    /// ```js
+    /// const t = hs.task.create("/bin/sleep", ["60"]).start()
+    /// if (!t.waitForExit(2)) {
+    ///     t.terminate()
+    /// }
+    /// ```
+    @objc func waitForExit(_ timeout: Double) -> Bool
+
     /// Write data to the task's stdin
     /// - Parameter data: The string data to write
     /// - Note: The data is written in the background, in the order `sendInput()` was called, so a large write doesn't block Hammerspoon while the task reads it. It has no effect before the task has started, after it has finished, or after `closeInput()`.
@@ -394,6 +407,17 @@ import JavaScriptCoreExtras
 
     @objc func waitUntilExit() {
         process?.waitUntilExit()
+    }
+
+    @objc func waitForExit(_ timeout: Double) -> Bool {
+        guard let process else { return true }
+        let seconds = timeout.isFinite ? max(0, timeout) : 0
+        let deadline = Date().addingTimeInterval(seconds)
+        while process.isRunning {
+            if Date() >= deadline { return false }
+            Thread.sleep(forTimeInterval: 0.01)
+        }
+        return true
     }
 
     @objc func sendInput(_ data: String) {

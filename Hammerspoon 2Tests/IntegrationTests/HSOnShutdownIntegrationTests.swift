@@ -120,6 +120,34 @@ struct HSOnShutdownTests {
         #expect(calls == 1)
     }
 
+    @Test("A callback that runs too long is stopped, and the context stays usable")
+    func testRunawayCallbackIsStopped() throws {
+        try #require(JSExecutionTimeLimit.isAvailable, "JavaScriptCore's execution time limit isn't available")
+        let harness = JSTestHarness()
+        let root = harness.loadModuleRoot()
+        harness.eval("hs.onShutdown = function() { while (true) {} }")
+
+        let start = Date()
+        #expect(root.callOnShutdown(reason: .quit, timeLimit: 0.2) == true)
+        #expect(Date().timeIntervalSince(start) < 5)
+
+        // The limit applied to the callback only
+        let result = harness.evalValue("var t = Date.now(); while (Date.now() - t < 400) {} 'done'")
+        #expect(result?.toString() == "done")
+    }
+
+    @Test("A callback that finishes within the limit isn't stopped")
+    func testQuickCallbackIsNotStopped() {
+        let harness = JSTestHarness()
+        let root = harness.loadModuleRoot()
+        var calls = 0
+        harness.registerCallback("onShutdown") { calls += 1 }
+        harness.eval("hs.onShutdown = function() { __test_callback('onShutdown') }")
+
+        #expect(root.callOnShutdown(reason: .quit, timeLimit: 5) == true)
+        #expect(calls == 1)
+    }
+
     @Test("Shutting the root down removes the callback")
     func testShutdownRemovesCallback() {
         let harness = JSTestHarness()
