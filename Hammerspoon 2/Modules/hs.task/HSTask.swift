@@ -70,7 +70,7 @@ import JavaScriptCoreExtras
     @objc func waitUntilExit()
 
     /// Wait for the task to complete (blocking), for at most the given time
-    /// - Parameter timeout: The most time to wait, in seconds. Anything that isn't a positive number doesn't wait
+    /// - Parameter timeout: The most time to wait, in seconds. Anything that isn't a finite positive number (including `Infinity`) doesn't wait
     /// - Returns: `true` if the task isn't running any more, `false` if it was still running when the time ran out
     /// - Note: Prefer this to `waitUntilExit()` where a task that never finishes would be a problem, e.g. in `hs.onShutdown`
     /// - Example:

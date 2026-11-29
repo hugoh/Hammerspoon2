@@ -206,7 +206,7 @@ import JavaScriptCore
     }
 
     @Test("waitForExit gives up on a task that keeps running, and reports one that finished")
-    func testWaitForExit() {
+    func testWaitForExit() async {
         let harness = JSTestHarness()
         harness.loadModule(HSTaskModule.self, as: "task")
 
@@ -220,10 +220,13 @@ import JavaScriptCore
 
         harness.eval("var quick = hs.task.create('/usr/bin/true', [], null).start()")
         #expect(harness.evalBool("quick.waitForExit(5)") == true)
+
+        // waitForExit blocks the main thread, so the terminations are still to be processed
+        #expect(await harness.waitForTasksToComplete())
     }
 
-    @Test("waitForExit doesn't wait for a task that hasn't started, or for a time that isn't positive")
-    func testWaitForExitEdgeCases() {
+    @Test("waitForExit doesn't wait for a task that hasn't started, or for a time that isn't finite and positive")
+    func testWaitForExitEdgeCases() async {
         let harness = JSTestHarness()
         harness.loadModule(HSTaskModule.self, as: "task")
 
@@ -237,6 +240,7 @@ import JavaScriptCore
         #expect(harness.evalBool("slow.waitForExit(Infinity)") == false)
         #expect(Date().timeIntervalSince(start) < 2)
         harness.eval("slow.terminate()")
+        #expect(await harness.waitForTasksToComplete())
     }
 
     @Test("pid returns valid process ID")

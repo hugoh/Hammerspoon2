@@ -21,16 +21,16 @@ enum JSExecutionTimeLimit {
         var expired = false
     }
 
-    private static let setLimit: SetLimit? = symbol("JSContextGroupSetExecutionTimeLimit")
-    private static let clearLimit: ClearLimit? = symbol("JSContextGroupClearExecutionTimeLimit")
+    private static let setLimit: SetLimit? = unsafe symbol("JSContextGroupSetExecutionTimeLimit")
+    private static let clearLimit: ClearLimit? = unsafe symbol("JSContextGroupClearExecutionTimeLimit")
 
     private static func symbol<T>(_ name: String) -> T? {
-        guard let handle = dlopen(nil, RTLD_NOW), let address = dlsym(handle, name) else { return nil }
-        return unsafeBitCast(address, to: T.self)
+        guard let handle = unsafe dlopen(nil, RTLD_NOW), let address = unsafe dlsym(handle, name) else { return nil }
+        return unsafe unsafeBitCast(address, to: T.self)
     }
 
     /// Whether this system can enforce a limit
-    static var isAvailable: Bool { setLimit != nil && clearLimit != nil }
+    static var isAvailable: Bool { unsafe setLimit != nil && clearLimit != nil }
 
     /// Runs `body`, which calls into `context`, and stops its JavaScript if it runs for more than `limit` seconds
     /// - Parameters:
@@ -40,19 +40,19 @@ enum JSExecutionTimeLimit {
     /// - Returns: `true` if the JavaScript was stopped for running too long
     @discardableResult
     static func run(limit: TimeInterval, in context: JSContext, _ body: () -> Void) -> Bool {
-        guard let setLimit, let clearLimit, limit > 0, limit.isFinite else {
+        guard let setLimit = unsafe setLimit, let clearLimit = unsafe clearLimit, limit > 0, limit.isFinite else {
             body()
             return false
         }
-        let group = JSContextGetGroup(context.jsGlobalContextRef)
+        let group = unsafe JSContextGetGroup(context.jsGlobalContextRef)
         let expiry = Expiry()
-        let pointer = Unmanaged.passUnretained(expiry).toOpaque()
-        setLimit(group, limit, { _, data in
-            guard let data else { return true }
-            Unmanaged<Expiry>.fromOpaque(data).takeUnretainedValue().expired = true
+        let pointer = unsafe Unmanaged.passUnretained(expiry).toOpaque()
+        unsafe setLimit(group, limit, { _, data in
+            guard let data = unsafe data else { return true }
+            unsafe Unmanaged<Expiry>.fromOpaque(data).takeUnretainedValue().expired = true
             return true  // stop the script
         }, pointer)
-        defer { clearLimit(group) }
+        defer { unsafe clearLimit(group) }
         body()
         return expiry.expired
     }
