@@ -12,6 +12,9 @@ import JavaScriptCore
 /// headers, so it's looked up at runtime. Where it can't be found the code runs without a limit.
 /// A limit only stops JavaScript itself: it can't interrupt a call that's blocked inside native
 /// code, which is what `HSTask.waitForExit()` is for.
+///
+/// It also only works when no JavaScript is running already: `run` called from a native method
+/// that JavaScript called doesn't limit anything.
 enum JSExecutionTimeLimit {
     private typealias ShouldTerminate = @convention(c) (JSContextRef?, UnsafeMutableRawPointer?) -> Bool
     private typealias SetLimit = @convention(c) (JSContextGroupRef?, Double, ShouldTerminate?, UnsafeMutableRawPointer?) -> Void
