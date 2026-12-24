@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.hashing - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.hashing</span>
+</nav>
+<div class="page-header">
+    <h1>hs.hashing</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Module for hashing and encoding operations</p>
+<p>Every function that takes data accepts it as bytes, in any of these forms:</p>
+<ul>
+<li>a <code>Uint8Array</code> (or any other typed array) or an <code>ArrayBuffer</code></li>
+<li>an array of numbers from 0 to 255</li>
+<li>a string, which is used as its UTF-8 encoding</li>
+</ul>
+<p>Anything else throws an error, rather than quietly hashing some other bytes.</p>
+</div>
+
+
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="base64Encode">
+        <h3><a href="#base64Encode">hs.hashing.base64Encode(data) -> string</a></h3>
+
+        <div class="description"><p>Encode bytes as base64</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.base64Encode(data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The bytes to encode. A string is encoded as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Base64 encoded string</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.base64Encode(&quot;Hello&quot;))
+console.log(hs.hashing.base64Encode(new Uint8Array([0x00, 0xff])))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L33" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:33</a>
+        </div>
+    </div>
+    <div class="method" id="base64Decode">
+        <h3><a href="#base64Decode">hs.hashing.base64Decode(data) -> string</a></h3>
+
+        <div class="description"><p>Decode a base64 string</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.base64Decode(data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The base64 string to decode</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Decoded string, or nil if the input is invalid</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.base64Decode(&quot;SGVsbG8=&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L42" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:42</a>
+        </div>
+    </div>
+    <div class="method" id="base32Encode">
+        <h3><a href="#base32Encode">hs.hashing.base32Encode(data) -> string</a></h3>
+
+        <div class="description"><p>Encode bytes as base32 (RFC 4648), with <code>=</code> padding</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.base32Encode(data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The bytes to encode. A string is encoded as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Base32 encoded string</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.base32Encode(&quot;foobar&quot;))                  // &quot;MZXW6YTBOI======&quot;
+console.log(hs.hashing.base32Encode([0x48, 0x65, 0x6c, 0x6c, 0x6f])) // &quot;JBSWY3DP&quot;</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L54" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:54</a>
+        </div>
+    </div>
+    <div class="method" id="base32Decode">
+        <h3><a href="#base32Decode">hs.hashing.base32Decode(text) -> Uint8Array | null</a></h3>
+
+        <div class="description"><p>Decode a base32 string (RFC 4648) into bytes</p>
+<p>Decoding is lenient in the ways people write base32 secrets: letters can be upper or lower case,
+and spaces, <code>-</code> and <code>=</code> padding are ignored. Any other character makes the text invalid.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.base32Decode(text) -> Uint8Array | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">text</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The base32 text to decode</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Uint8Array | null</div>
+        <div class="return-desc">The decoded bytes, or null if the text isn&#39;t valid base32</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const key = hs.hashing.base32Decode(&quot;JBSW Y3DP EHPK 3PXP&quot;)
+console.log(key.length + &quot; bytes&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L67" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:67</a>
+        </div>
+    </div>
+    <div class="method" id="md5">
+        <h3><a href="#md5">hs.hashing.md5(data) -> string</a></h3>
+
+        <div class="description"><p>Generate the MD5 hash of some bytes</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.md5(data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The bytes to hash. A string is hashed as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Hexadecimal MD5 hash</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.md5(&quot;hello&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L78" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:78</a>
+        </div>
+    </div>
+    <div class="method" id="sha1">
+        <h3><a href="#sha1">hs.hashing.sha1(data) -> string</a></h3>
+
+        <div class="description"><p>Generate the SHA1 hash of some bytes</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.sha1(data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The bytes to hash. A string is hashed as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Hexadecimal SHA1 hash</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.sha1(&quot;hello&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L88" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:88</a>
+        </div>
+    </div>
+    <div class="method" id="sha256">
+        <h3><a href="#sha256">hs.hashing.sha256(data) -> string</a></h3>
+
+        <div class="description"><p>Generate the SHA256 hash of some bytes</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.sha256(data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The bytes to hash. A string is hashed as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Hexadecimal SHA256 hash</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.sha256(&quot;hello&quot;))
+console.log(hs.hashing.sha256(new Uint8Array([0x00, 0xff, 0x80])))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L99" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:99</a>
+        </div>
+    </div>
+    <div class="method" id="sha512">
+        <h3><a href="#sha512">hs.hashing.sha512(data) -> string</a></h3>
+
+        <div class="description"><p>Generate the SHA512 hash of some bytes</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.sha512(data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The bytes to hash. A string is hashed as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Hexadecimal SHA512 hash</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.sha512(&quot;hello&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L109" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:109</a>
+        </div>
+    </div>
+    <div class="method" id="digest">
+        <h3><a href="#digest">hs.hashing.digest(algorithm, data) -> Uint8Array</a></h3>
+
+        <div class="description"><p>Generate the hash of some bytes, as bytes</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.digest(algorithm, data) -> Uint8Array</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">algorithm</span></td>
+    <td class="param-type">&quot;MD5&quot; | &quot;SHA1&quot; | &quot;SHA256&quot; | &quot;SHA512&quot;</td>
+    <td class="param-desc">The hash algorithm</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The bytes to hash. A string is hashed as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Uint8Array</div>
+        <div class="return-desc">The hash</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const hash = hs.hashing.digest(&quot;SHA256&quot;, &quot;hello&quot;)
+console.log(&quot;First byte: &quot; + hash[0])</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L122" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:122</a>
+        </div>
+    </div>
+    <div class="method" id="hmacMD5">
+        <h3><a href="#hmacMD5">hs.hashing.hmacMD5(key, data) -> string</a></h3>
+
+        <div class="description"><p>Generate the HMAC-MD5 of some bytes with a key</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.hmacMD5(key, data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">key</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The secret key. A string is used as UTF-8</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The data to authenticate. A string is used as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Hexadecimal HMAC-MD5</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.hmacMD5(&quot;secret&quot;, &quot;hello&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L135" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:135</a>
+        </div>
+    </div>
+    <div class="method" id="hmacSHA1">
+        <h3><a href="#hmacSHA1">hs.hashing.hmacSHA1(key, data) -> string</a></h3>
+
+        <div class="description"><p>Generate the HMAC-SHA1 of some bytes with a key</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.hmacSHA1(key, data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">key</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The secret key. A string is used as UTF-8</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The data to authenticate. A string is used as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Hexadecimal HMAC-SHA1</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.hmacSHA1(&quot;secret&quot;, &quot;hello&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L147" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:147</a>
+        </div>
+    </div>
+    <div class="method" id="hmacSHA256">
+        <h3><a href="#hmacSHA256">hs.hashing.hmacSHA256(key, data) -> string</a></h3>
+
+        <div class="description"><p>Generate the HMAC-SHA256 of some bytes with a key</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.hmacSHA256(key, data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">key</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The secret key. A string is used as UTF-8</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The data to authenticate. A string is used as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Hexadecimal HMAC-SHA256</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.hmacSHA256(&quot;secret&quot;, &quot;hello&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L159" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:159</a>
+        </div>
+    </div>
+    <div class="method" id="hmacSHA512">
+        <h3><a href="#hmacSHA512">hs.hashing.hmacSHA512(key, data) -> string</a></h3>
+
+        <div class="description"><p>Generate the HMAC-SHA512 of some bytes with a key</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.hmacSHA512(key, data) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">key</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The secret key. A string is used as UTF-8</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The data to authenticate. A string is used as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">Hexadecimal HMAC-SHA512</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.hashing.hmacSHA512(&quot;secret&quot;, &quot;hello&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L171" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:171</a>
+        </div>
+    </div>
+    <div class="method" id="hmac">
+        <h3><a href="#hmac">hs.hashing.hmac(algorithm, key, data) -> Uint8Array</a></h3>
+
+        <div class="description"><p>Generate the HMAC (RFC 2104) of some bytes with a key, as bytes</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hashing.hmac(algorithm, key, data) -> Uint8Array</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">algorithm</span></td>
+    <td class="param-type">&quot;MD5&quot; | &quot;SHA1&quot; | &quot;SHA256&quot; | &quot;SHA512&quot;</td>
+    <td class="param-desc">The hash algorithm</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">key</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The secret key. A string is used as UTF-8</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">data</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer | number[] | string</td>
+    <td class="param-desc">The data to authenticate. A string is used as UTF-8</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Uint8Array</div>
+        <div class="return-desc">The HMAC</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">// An HOTP code (RFC 4226)
+const key = hs.hashing.base32Decode(&quot;GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&quot;)
+const counter = new Uint8Array(8)
+new DataView(counter.buffer).setBigUint64(0, 1n)
+const mac = hs.hashing.hmac(&quot;SHA1&quot;, key, counter)
+const offset = mac[mac.length - 1] &amp; 0x0f
+const binary = new DataView(mac.buffer, mac.byteOffset).getUint32(offset) &amp; 0x7fffffff
+console.log(String(binary % 1000000).padStart(6, &quot;0&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hash/HSHashModule.swift#L191" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hash/HSHashModule.swift:191</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.hashing');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

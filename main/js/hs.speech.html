@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.speech - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.speech</span>
+</nav>
+<div class="page-header">
+    <h1>hs.speech</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Speak text aloud with the system&#39;s text-to-speech voices, and send announcements to VoiceOver.</p>
+<p><code>hs.speech.speak()</code> queues speech on a shared speaker, so quick messages are spoken one after
+another rather than over each other. Call <code>hs.speech.stop()</code> to silence it and clear the queue.
+For independent queues with their own voice and rate, create speakers with <code>hs.speech.create()</code>.</p>
+<p>Voices, including enhanced and premium ones, are downloaded in
+<strong>System Settings → Accessibility → Spoken Content → System Voice → Manage Voices</strong>.
+Personal Voices, which sound like the user, are listed and can be spoken with once
+<code>hs.permissions.requestPersonalVoice()</code> has been granted.</p>
+<h2>Quick start</h2>
+<pre><code class="language-js">hs.speech.speak(&quot;Hello from Hammerspoon&quot;)
+
+// Wait for speech to finish
+hs.speech.speak(&quot;Battery low&quot;).then(finished =&gt; console.log(&quot;Done: &quot; + finished))
+
+// Interrupt whatever is being said
+hs.speech.stop()
+hs.speech.speak(&quot;Urgent message&quot;)
+
+// If VoiceOver is running, have it speak in the user&#39;s VoiceOver voice
+// (see announce() for the VoiceOver settings this needs)
+if (hs.speech.isVoiceOverRunning) hs.speech.announce(&quot;Build finished&quot;)
+</code></pre>
+</div>
+
+<h2 class="section-heading">Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">This module provides the following types:</p>
+<ul class="type-list">
+    <li>
+        <a href="HSSpeaker.html">HSSpeaker</a>
+    </li>
+</ul>
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSSpeechOptions">
+    <h3><a href="#HSSpeechOptions">HSSpeechOptions</a></h3>
+    <div class="description"><p>How an utterance is spoken. Every field is optional; a speaker&#39;s own properties are used for any that are missing</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">voice</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The identifier or name of a voice, e.g. <code>&quot;com.apple.voice.compact.en-US.Samantha&quot;</code> or <code>&quot;Samantha&quot;</code>. See <code>hs.speech.voices()</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">language</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A BCP-47 language code, e.g. <code>&quot;fr-FR&quot;</code>. Speaks with the system&#39;s default voice for that language. Ignored if <code>voice</code> is given</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rate</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The speaking rate, from <code>0.0</code> (slowest) to <code>1.0</code> (fastest). <code>0.5</code> is the normal rate</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">pitch</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The pitch multiplier, from <code>0.5</code> to <code>2.0</code>. <code>1.0</code> is the normal pitch</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">volume</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The volume, from <code>0.0</code> (silent) to <code>1.0</code> (full volume)</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">preDelay</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Seconds to wait before speaking this utterance</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">postDelay</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Seconds to wait after speaking this utterance, before the next one</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">prefersAssistiveTechnologySettings</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether to speak with the settings of a running assistive technology, such as VoiceOver&#39;s voice and rate, instead of the other options. Has no effect when no assistive technology is running</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSSpeechVoice">
+    <h3><a href="#HSSpeechVoice">HSSpeechVoice</a></h3>
+    <div class="description"><p>A text-to-speech voice installed on this Mac</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">identifier</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The voice&#39;s unique identifier, which can be passed as the <code>voice</code> option</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The voice&#39;s display name, e.g. <code>&quot;Samantha&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">language</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The voice&#39;s BCP-47 language code, e.g. <code>&quot;en-US&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">quality</span></td>
+    <td class="param-type">&quot;default&quot; | &quot;enhanced&quot; | &quot;premium&quot;</td>
+    <td class="param-desc">The voice&#39;s quality. Enhanced and premium voices are larger downloads</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">gender</span></td>
+    <td class="param-type">&quot;male&quot; | &quot;female&quot; | &quot;unspecified&quot;</td>
+    <td class="param-desc">The voice&#39;s gender</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">isPersonalVoice</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether this is a Personal Voice the user created. See <code>hs.permissions.requestPersonalVoice()</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">isNoveltyVoice</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether this is a novelty voice, such as <code>&quot;Bells&quot;</code> or <code>&quot;Zarvox&quot;</code></td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<h2 class="section-heading">Properties</h2>
+    <div class="property" id="isSpeaking">
+        <h3><a href="#isSpeaking">hs.speech.isSpeaking</a></h3>
+        <div class="prop-type">boolean</div>
+        <div class="description"><p>Whether the shared speaker is speaking, paused or has speech queued.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.speech/HSSpeechModule.swift#L88" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.speech/HSSpeechModule.swift:88</a>
+        </div>
+    </div>
+    <div class="property" id="isVoiceOverRunning">
+        <h3><a href="#isVoiceOverRunning">hs.speech.isVoiceOverRunning</a></h3>
+        <div class="prop-type">boolean</div>
+        <div class="description"><p>Whether VoiceOver is running.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.speech/HSSpeechModule.swift#L130" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.speech/HSSpeechModule.swift:130</a>
+        </div>
+    </div>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="speak">
+        <h3><a href="#speak">hs.speech.speak(text, options) -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Queues text to be spoken by the shared speaker. Speech queued by earlier calls is spoken first.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.speech.speak(text, options) -> Promise&lt;boolean&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">text</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The text to speak.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="hs.speech.html#HSSpeechOptions">HSSpeechOptions</a></td>
+    <td class="param-desc">How to speak this text.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">Resolves to <code>true</code> when the text has been spoken, or <code>false</code> if it was interrupted by <code>stop()</code>. Rejects if an option is invalid, such as an unknown voice</div>
+
+
+        <div class="card-section-label">Notes</div>
+        <div class="note">Queued speech is spoken to the end even if you don&#39;t keep the returned Promise</div>
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.speech.speak(&quot;Hello&quot;)
+hs.speech.speak(&quot;Bonjour&quot;, { language: &quot;fr-FR&quot;, rate: 0.4 })
+hs.speech.speak(&quot;All done&quot;).then(finished =&gt; {
+    if (finished) console.log(&quot;Finished speaking&quot;)
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.speech/HSSpeechModule.swift#L72" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.speech/HSSpeechModule.swift:72</a>
+        </div>
+    </div>
+    <div class="method" id="stop">
+        <h3><a href="#stop">hs.speech.stop() -> None</a></h3>
+
+        <div class="description"><p>Stops the shared speaker immediately, discarding any queued speech.
+The Promises of the interrupted utterances resolve to <code>false</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.speech.stop() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.speech.stop()
+hs.speech.speak(&quot;Something more important&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.speech/HSSpeechModule.swift#L81" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.speech/HSSpeechModule.swift:81</a>
+        </div>
+    </div>
+    <div class="method" id="create">
+        <h3><a href="#create">hs.speech.create() -> HSSpeaker</a></h3>
+
+        <div class="description"><p>Creates a speaker, with its own queue of speech and its own voice, rate, pitch and volume.
+Each speaker speaks independently, so several can talk at once.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.speech.create() -> HSSpeaker</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSSpeaker.html">HSSpeaker</a></div>
+        <div class="return-desc">A new <code>HSSpeaker</code>.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const narrator = hs.speech.create()
+narrator.voice = &quot;Samantha&quot;
+narrator.rate = 0.55
+narrator.speak(&quot;Once upon a time&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.speech/HSSpeechModule.swift#L100" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.speech/HSSpeechModule.swift:100</a>
+        </div>
+    </div>
+    <div class="method" id="voices">
+        <h3><a href="#voices">hs.speech.voices(language) -> HSSpeechVoice[]</a></h3>
+
+        <div class="description"><p>The text-to-speech voices installed on this Mac, sorted by language and name.
+The user&#39;s Personal Voices are only included once <code>hs.permissions.requestPersonalVoice()</code> has been granted.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.speech.voices(language) -> HSSpeechVoice[]</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">language</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A BCP-47 language code, or a language prefix such as <code>&quot;en&quot;</code>, to list only the voices for that language.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.speech.html#HSSpeechVoice">HSSpeechVoice</a>[]</div>
+        <div class="return-desc">The installed voices.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.speech.voices(&quot;en&quot;).forEach(v =&gt; console.log(v.name + &quot; (&quot; + v.language + &quot;, &quot; + v.quality + &quot;)&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.speech/HSSpeechModule.swift#L110" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.speech/HSSpeechModule.swift:110</a>
+        </div>
+    </div>
+    <div class="method" id="defaultVoice">
+        <h3><a href="#defaultVoice">hs.speech.defaultVoice(language) -> HSSpeechVoice | null</a></h3>
+
+        <div class="description"><p>The system&#39;s default voice for a language.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.speech.defaultVoice(language) -> HSSpeechVoice | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">language</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A BCP-47 language code, e.g. <code>&quot;de-DE&quot;</code>. Defaults to the user&#39;s current language.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.speech.html#HSSpeechVoice">HSSpeechVoice</a> | null</div>
+        <div class="return-desc">The default voice, or <code>null</code> if no voice is installed for that language.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.speech.defaultVoice().name)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.speech/HSSpeechModule.swift#L119" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.speech/HSSpeechModule.swift:119</a>
+        </div>
+    </div>
+    <div class="method" id="announce">
+        <h3><a href="#announce">hs.speech.announce(text) -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Asks VoiceOver to speak an announcement, using the user&#39;s VoiceOver voice and settings.
+Does nothing if VoiceOver isn&#39;t running.</p>
+<p>Announcements are sent with VoiceOver&#39;s AppleScript support, which works while another app
+is in front. Two things must be allowed first:</p>
+<ul>
+<li><strong>&quot;Allow VoiceOver to be controlled with AppleScript&quot;</strong> must be turned on in VoiceOver Utility&#39;s
+General settings.</li>
+<li>Hammerspoon 2 must be allowed to control VoiceOver. macOS asks the first time an announcement
+is made; afterwards it&#39;s in <strong>System Settings → Privacy &amp; Security → Automation</strong>.</li>
+</ul>
+<p>If either is missing, the Promise resolves to <code>false</code> and a warning is logged to the Console.
+Announcements are passed to VoiceOver one at a time, in the order they were made.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.speech.announce(text) -> Promise&lt;boolean&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">text</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The text to announce.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">Resolves to <code>true</code> once VoiceOver has accepted the announcement, or <code>false</code> if VoiceOver isn&#39;t running or refused it</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.speech.announce(&quot;Battery at 10 percent&quot;).then(announced =&gt; {
+    if (!announced) hs.speech.speak(&quot;Battery at 10 percent&quot;)
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.speech/HSSpeechModule.swift#L152" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.speech/HSSpeechModule.swift:152</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.speech');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.wifi - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.wifi</span>
+</nav>
+<div class="page-header">
+    <h1>hs.wifi</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Control and query Wi-Fi interfaces, scan for networks, and watch for Wi-Fi events.</p>
+<p>Built on CoreWLAN. Fields that reveal network identity — <code>ssid</code>, <code>bssid</code>, <code>countryCode</code>,
+and BSSIDs inside scan results — are only populated once Location Services is enabled and
+the user has authorized this app; call <code>hs.permissions.requestLocation()</code> first (the same
+gate <code>hs.location</code> uses). Without authorization these fields are <code>null</code>/omitted, not errors.</p>
+<h2>Watching for Wi-Fi events</h2>
+<pre><code class="language-js">hs.wifi.on(&#39;ssidChange&#39;, info =&gt; console.log(&quot;SSID changed on &quot; + info.interface))
+</code></pre>
+</div>
+
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSWifiChannel">
+    <h3><a href="#HSWifiChannel">HSWifiChannel</a></h3>
+    <div class="description"><p>A Wi-Fi channel</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">band</span></td>
+    <td class="param-type">&quot;2GHz&quot; | &quot;5GHz&quot; | &quot;6GHz&quot; | &quot;unknown&quot;</td>
+    <td class="param-desc">The channel&#39;s band</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">number</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The channel number</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">width</span></td>
+    <td class="param-type">&quot;20MHz&quot; | &quot;40MHz&quot; | &quot;80MHz&quot; | &quot;160MHz&quot; | &quot;unknown&quot;</td>
+    <td class="param-desc">The channel&#39;s width</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSWifiNetwork">
+    <h3><a href="#HSWifiNetwork">HSWifiNetwork</a></h3>
+    <div class="description"><p>A Wi-Fi network found by a scan</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">ssid</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The network&#39;s name. Absent for a hidden network</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">bssid</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The access point&#39;s MAC address. Absent without Location Services authorization</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rssi</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Signal strength in dBm</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">noise</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Noise in dBm</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">ibss</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether it&#39;s an ad-hoc (IBSS) network</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">countryCode</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The network&#39;s country code. Absent without Location Services authorization</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">beaconInterval</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The beacon interval, in milliseconds</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">security</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">The kinds of security the network supports</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">phyModes</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">The PHY modes the network supports, e.g. <code>&quot;AX&quot;</code> for 802.11ax</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">wlanChannel</span></td>
+    <td class="param-type"><a href="hs.wifi.html#HSWifiChannel">HSWifiChannel</a></td>
+    <td class="param-desc">The network&#39;s channel</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">informationElementData</span></td>
+    <td class="param-type">number[]</td>
+    <td class="param-desc">The raw beacon/probe-response data, as byte values (0-255) rather than a string, since it can contain sequences that are unsafe to render as text</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+<h2 class="section-heading">Event Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">The events this module's watchers emit, and when. In TypeScript, each type is a union of its event names that you can use as a type of your own:</p>
+<div class="property object-type" id="HSWifiEvent">
+    <h3><a href="#HSWifiEvent">HSWifiEvent</a></h3>
+    <div class="description"><p>An event name for <code>hs.wifi.on()</code>, <code>hs.wifi.off()</code> and <code>hs.wifi.once()</code></p>
+</div>
+    <table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"powerChange"</code></td>
+            <td class="param-desc">The interface was turned on or off</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"ssidChange"</code></td>
+            <td class="param-desc">The interface joined or left a network</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"bssidChange"</code></td>
+            <td class="param-desc">The interface moved to a different access point</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"countryCodeChange"</code></td>
+            <td class="param-desc">The interface&#39;s country code changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"linkChange"</code></td>
+            <td class="param-desc">The interface&#39;s link went up or down</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"linkQualityChange"</code></td>
+            <td class="param-desc">The link&#39;s signal strength or transmit rate changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"modeChange"</code></td>
+            <td class="param-desc">The interface&#39;s operating mode changed, e.g. to or from an ad-hoc (IBSS) network</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"scanCacheUpdated"</code></td>
+            <td class="param-desc">The interface&#39;s cached scan results were updated</td>
+        </tr>
+    </tbody>
+</table>
+
+    <div class="source-link">
+        <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L661" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:661</a>
+    </div>
+</div>
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="interfaces">
+        <h3><a href="#interfaces">hs.wifi.interfaces() -> string[]</a></h3>
+
+        <div class="description"><p>Returns the names of all Wi-Fi interfaces attached to the system (e.g. <code>[&quot;en0&quot;]</code>).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.interfaces() -> string[]</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string[]</div>
+        <div class="return-desc">an array of interface name strings</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.wifi.interfaces())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L224" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:224</a>
+        </div>
+    </div>
+    <div class="method" id="interfaceDetails">
+        <h3><a href="#interfaceDetails">hs.wifi.interfaceDetails(interface) -> object | null</a></h3>
+
+        <div class="description"><p>Returns detailed information about a Wi-Fi interface.</p>
+<p>This is safe to call frequently. The interface&#39;s cached scan results and its configuration are
+available from <code>cachedScanResults()</code> and <code>configuration()</code>, which are kept separate because
+fetching them can leak memory inside macOS.</p>
+<p><code>active</code> reports whether the interface is in use, and does not need Location Services
+authorization, so it&#39;s a way to check that Wi-Fi is connected without that permission.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.interfaceDetails(interface) -> object | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the interface name as returned by <code>interfaces()</code>; omit for the system&#39;s default Wi-Fi interface</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object | null</div>
+        <div class="return-desc">The interface&#39;s details, or null if the interface doesn&#39;t exist. <code>ssid</code>/<code>bssid</code>/<code>countryCode</code>/<code>wlanChannel</code> may be absent without Location Services authorization</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The interface&#39;s name</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">active</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether the interface is in use</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">power</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether the interface is powered on</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">ssid</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The name of the network it&#39;s on</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">bssid</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The MAC address of the access point it&#39;s using</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">security</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The security of the network it&#39;s on</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interfaceMode</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">e.g. <code>&quot;Station&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">activePHYMode</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">e.g. <code>&quot;AX&quot;</code> for 802.11ax</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rssi</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Signal strength in dBm</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">noise</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Noise in dBm</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">transmitRate</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The transmit rate, in Mbps</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">transmitPower</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The transmit power, in mW</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">countryCode</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The country code the interface is using</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">hardwareAddress</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The interface&#39;s MAC address</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">wlanChannel</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="hs.wifi.html#HSWifiChannel">HSWifiChannel</a></td>
+    <td class="param-desc">The channel it&#39;s on</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">supportedChannels</span></td>
+    <td class="param-type"><a href="hs.wifi.html#HSWifiChannel">HSWifiChannel</a>[]</td>
+    <td class="param-desc">The channels the interface supports</td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const info = hs.wifi.interfaceDetails()
+if (info) console.log(info.ssid + &quot; on channel &quot; + info.wlanChannel.number)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L257" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:257</a>
+        </div>
+    </div>
+    <div class="method" id="cachedScanResults">
+        <h3><a href="#cachedScanResults">hs.wifi.cachedScanResults(interface) -> HSWifiNetwork[] | null</a></h3>
+
+        <div class="description"><p>Returns the networks an interface found in its most recent scan, without starting a new scan.</p>
+<p>Avoid calling this frequently: it has been seen to leak memory each time macOS refreshes the
+scan cache, so polling it in a long-running configuration can grow Hammerspoon&#39;s memory use. Use
+<code>scanNetworks()</code> for a fresh scan, or <code>on(&#39;scanCacheUpdated&#39;, ...)</code> to learn when the cache changes.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.cachedScanResults(interface) -> HSWifiNetwork[] | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the interface name as returned by <code>interfaces()</code>; omit for the system&#39;s default Wi-Fi interface</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.wifi.html#HSWifiNetwork">HSWifiNetwork</a>[] | null</div>
+        <div class="return-desc">The networks, or null if the interface doesn&#39;t exist</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const networks = hs.wifi.cachedScanResults() ?? []
+networks.forEach(n =&gt; console.log(n.ssid + &quot; (&quot; + n.rssi + &quot; dBm)&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L271" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:271</a>
+        </div>
+    </div>
+    <div class="method" id="configuration">
+        <h3><a href="#configuration">hs.wifi.configuration(interface) -> object | null</a></h3>
+
+        <div class="description"><p>Returns an interface&#39;s configuration: its remembered network profiles and administrator settings.</p>
+<p>Avoid calling this frequently: macOS leaks memory on every call, so polling this function in a
+long-running configuration grows Hammerspoon&#39;s memory use.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.configuration(interface) -> object | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the interface name as returned by <code>interfaces()</code>; omit for the system&#39;s default Wi-Fi interface</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object | null</div>
+        <div class="return-desc">The interface&#39;s configuration, or null if the interface doesn&#39;t exist</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rememberJoinedNetworks</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether networks the interface joins are remembered</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">requireAdministratorForAssociation</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether changing networks needs an administrator</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">requireAdministratorForIBSSMode</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether creating an ad-hoc network needs an administrator</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">requireAdministratorForPower</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether turning Wi-Fi on or off needs an administrator</td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">networkProfiles</span></td>
+    <td class="param-type">object[]</td>
+    <td class="param-desc">The remembered networks. Their <code>ssid</code> may be absent without Location Services authorization</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">ssid</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">security</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const config = hs.wifi.configuration()
+if (config) console.log(config.networkProfiles.length + &quot; remembered networks&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L289" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:289</a>
+        </div>
+    </div>
+    <div class="method" id="currentNetwork">
+        <h3><a href="#currentNetwork">hs.wifi.currentNetwork(interface) -> string</a></h3>
+
+        <div class="description"><p>Returns the SSID of the network currently joined on an interface.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.currentNetwork(interface) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the interface name as returned by <code>interfaces()</code>; omit for the system&#39;s default Wi-Fi interface</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">the SSID string, or null if not joined to a network (or Location Services is not authorized)</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.wifi.currentNetwork())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L298" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:298</a>
+        </div>
+    </div>
+    <div class="method" id="setPower">
+        <h3><a href="#setPower">hs.wifi.setPower(state, interface) -> boolean</a></h3>
+
+        <div class="description"><p>Turns a Wi-Fi interface on or off.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.setPower(state, interface) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">state</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">true to power the interface on, false to power it off</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the interface name as returned by <code>interfaces()</code>; omit for the system&#39;s default Wi-Fi interface</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the power state was changed successfully, false if the interface doesn&#39;t exist or the change failed (see the Console for the reason)</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.wifi.setPower(false) // turn Wi-Fi off</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L309" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:309</a>
+        </div>
+    </div>
+    <div class="method" id="disassociate">
+        <h3><a href="#disassociate">hs.wifi.disassociate(interface) -> None</a></h3>
+
+        <div class="description"><p>Disconnects an interface from its current network.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.disassociate(interface) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the interface name as returned by <code>interfaces()</code>; omit for the system&#39;s default Wi-Fi interface</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.wifi.disassociate()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L317" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:317</a>
+        </div>
+    </div>
+    <div class="method" id="associate">
+        <h3><a href="#associate">hs.wifi.associate(ssid, passphrase, interface) -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Scans for a network by SSID and joins it. Enterprise networks are not supported.</p>
+<p>This can take several seconds; it runs off the main thread so it does not block the app.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.associate(ssid, passphrase, interface) -> Promise&lt;boolean&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">ssid</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the SSID of the network to join</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">passphrase</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the network passphrase; required for WEP/WPA/WPA2/WPA3 Personal networks</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the interface name as returned by <code>interfaces()</code>; omit for the system&#39;s default Wi-Fi interface</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves <code>true</code> if joined successfully, <code>false</code> if no network with that SSID was found, or rejects if the interface doesn&#39;t exist or the association attempt fails</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.wifi.associate(&quot;MyNetwork&quot;, &quot;hunter2&quot;)
+    .then(joined =&gt; console.log(joined ? &quot;Joined&quot; : &quot;Network not found&quot;))
+    .catch(err =&gt; console.log(&quot;Error: &quot; + err))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L333" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:333</a>
+        </div>
+    </div>
+    <div class="method" id="scanNetworks">
+        <h3><a href="#scanNetworks">hs.wifi.scanNetworks(interface) -> Promise&lt;HSWifiNetwork[]&gt;</a></h3>
+
+        <div class="description"><p>Scans for visible Wi-Fi networks.</p>
+<p>This can take a few seconds; it runs off the main thread so it does not block the app.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.scanNetworks(interface) -> Promise&lt;HSWifiNetwork[]&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">interface</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">the interface name as returned by <code>interfaces()</code>; omit for the system&#39;s default Wi-Fi interface</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;<a href="hs.wifi.html#HSWifiNetwork">HSWifiNetwork</a>[]&gt;</div>
+        <div class="return-desc">A Promise that resolves to the networks found, or rejects if the interface doesn&#39;t exist or the scan fails</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.wifi.scanNetworks().then(networks =&gt; {
+    networks.forEach(n =&gt; console.log(n.ssid + &quot; (&quot; + n.rssi + &quot; dBm)&quot;))
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/HSWifiModule.swift#L346" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/HSWifiModule.swift:346</a>
+        </div>
+    </div>
+    <div class="method" id="on">
+        <h3><a href="#on">hs.wifi.on(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Register a listener for a Wi-Fi interface event.
+Info keys by event:</p>
+<ul>
+<li><code>&quot;ssidChange&quot;</code>, <code>&quot;bssidChange&quot;</code>, <code>&quot;countryCodeChange&quot;</code>, <code>&quot;linkChange&quot;</code>, <code>&quot;modeChange&quot;</code>, <code>&quot;powerChange&quot;</code>, <code>&quot;scanCacheUpdated&quot;</code>: <code>interface: string</code></li>
+<li><code>&quot;linkQualityChange&quot;</code>: <code>interface: string</code>, <code>rssi: number</code>, <code>transmitRate: number</code></li>
+</ul>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.on(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.wifi.html#HSWifiEvent">HSWifiEvent</a></td>
+    <td class="param-desc">The event to listen for</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(info: {interface: string, rssi?: number, transmitRate?: number}) =&gt; void</td>
+    <td class="param-desc">Called with an info object describing the event; see the keys listed above</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"powerChange"</code></td>
+            <td class="param-desc">The interface was turned on or off</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"ssidChange"</code></td>
+            <td class="param-desc">The interface joined or left a network</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"bssidChange"</code></td>
+            <td class="param-desc">The interface moved to a different access point</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"countryCodeChange"</code></td>
+            <td class="param-desc">The interface&#39;s country code changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"linkChange"</code></td>
+            <td class="param-desc">The interface&#39;s link went up or down</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"linkQualityChange"</code></td>
+            <td class="param-desc">The link&#39;s signal strength or transmit rate changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"modeChange"</code></td>
+            <td class="param-desc">The interface&#39;s operating mode changed, e.g. to or from an ad-hoc (IBSS) network</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"scanCacheUpdated"</code></td>
+            <td class="param-desc">The interface&#39;s cached scan results were updated</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.wifi.on(&#39;ssidChange&#39;, info =&gt; console.log(&quot;SSID changed on &quot; + info.interface))
+    hs.wifi.on(&#39;linkQualityChange&#39;, info =&gt; console.log(info.interface + &quot;: &quot; + info.rssi + &quot; dBm&quot;))
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/hs.wifi.js#L38" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/hs.wifi.js:38</a>
+        </div>
+    </div>
+    <div class="method" id="off">
+        <h3><a href="#off">hs.wifi.off(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Remove a previously registered Wi-Fi event listener.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.off(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.wifi.html#HSWifiEvent">HSWifiEvent</a></td>
+    <td class="param-desc">The event the listener was registered for</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(info: {interface: string, rssi?: number, transmitRate?: number}) =&gt; void</td>
+    <td class="param-desc">The function originally passed to <code>on</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"powerChange"</code></td>
+            <td class="param-desc">The interface was turned on or off</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"ssidChange"</code></td>
+            <td class="param-desc">The interface joined or left a network</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"bssidChange"</code></td>
+            <td class="param-desc">The interface moved to a different access point</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"countryCodeChange"</code></td>
+            <td class="param-desc">The interface&#39;s country code changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"linkChange"</code></td>
+            <td class="param-desc">The interface&#39;s link went up or down</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"linkQualityChange"</code></td>
+            <td class="param-desc">The link&#39;s signal strength or transmit rate changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"modeChange"</code></td>
+            <td class="param-desc">The interface&#39;s operating mode changed, e.g. to or from an ad-hoc (IBSS) network</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"scanCacheUpdated"</code></td>
+            <td class="param-desc">The interface&#39;s cached scan results were updated</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const onSsidChange = info =&gt; console.log(info)
+hs.wifi.on(&#39;ssidChange&#39;, onSsidChange)
+// later…
+hs.wifi.off(&#39;ssidChange&#39;, onSsidChange)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/hs.wifi.js#L53" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/hs.wifi.js:53</a>
+        </div>
+    </div>
+    <div class="method" id="once">
+        <h3><a href="#once">hs.wifi.once(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Register a listener that fires at most once for a Wi-Fi interface event.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.wifi.once(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.wifi.html#HSWifiEvent">HSWifiEvent</a></td>
+    <td class="param-desc">The event to listen for</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(info: {interface: string, rssi?: number, transmitRate?: number}) =&gt; void</td>
+    <td class="param-desc">Called once, then automatically removed</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"powerChange"</code></td>
+            <td class="param-desc">The interface was turned on or off</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"ssidChange"</code></td>
+            <td class="param-desc">The interface joined or left a network</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"bssidChange"</code></td>
+            <td class="param-desc">The interface moved to a different access point</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"countryCodeChange"</code></td>
+            <td class="param-desc">The interface&#39;s country code changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"linkChange"</code></td>
+            <td class="param-desc">The interface&#39;s link went up or down</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"linkQualityChange"</code></td>
+            <td class="param-desc">The link&#39;s signal strength or transmit rate changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"modeChange"</code></td>
+            <td class="param-desc">The interface&#39;s operating mode changed, e.g. to or from an ad-hoc (IBSS) network</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"scanCacheUpdated"</code></td>
+            <td class="param-desc">The interface&#39;s cached scan results were updated</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.wifi.once(&#39;ssidChange&#39;, info =&gt; console.log(&quot;First SSID change: &quot; + info.interface))
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.wifi/hs.wifi.js#L70" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.wifi/hs.wifi.js:70</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.wifi');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

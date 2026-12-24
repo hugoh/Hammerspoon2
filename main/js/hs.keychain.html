@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.keychain - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.keychain</span>
+</nav>
+<div class="page-header">
+    <h1>hs.keychain</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Store small secrets, such as passwords, API tokens and TOTP seeds, in the macOS keychain,
+so they don&#39;t have to live in your config files.</p>
+<p>Each secret is identified by a <code>service</code> and an <code>account</code>, both strings of your choosing.
+A good convention is to use a host name or a Spoon&#39;s name as the service, and a user name
+as the account.</p>
+<p>Secrets are kept in Hammerspoon 2&#39;s own part of the keychain (its keychain access group).
+Other apps can&#39;t read, list or even see them, and Hammerspoon 2 can&#39;t see any other app&#39;s
+items, such as the passwords saved in the Passwords app. Bear in mind that any code running
+in Hammerspoon 2, including every Spoon you load, can read every secret stored here, unless
+it&#39;s stored with <code>requireUserPresence</code>.</p>
+<p>Secrets can be read while the screen is locked, once you&#39;ve logged in, so timers and
+watchers can use them. Reading a secret is asynchronous, because macOS may need to ask you
+to authenticate first.</p>
+<p>Errors are thrown (or rejected, for <code>get()</code>) as <code>Error</code>s with a <code>code</code> property:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>EINVALIDARG</code></td>
+<td>An argument or option is missing or malformed</td>
+</tr>
+<tr>
+<td><code>ENOENTITLEMENT</code></td>
+<td>This copy of Hammerspoon 2 can&#39;t use the keychain, see <code>isAvailable</code></td>
+</tr>
+<tr>
+<td><code>ECANCELED</code></td>
+<td>You cancelled the authentication prompt</td>
+</tr>
+<tr>
+<td><code>EAUTH</code></td>
+<td>Authentication failed</td>
+</tr>
+<tr>
+<td><code>EINTERACTION</code></td>
+<td>The keychain needed to ask you something, but couldn&#39;t</td>
+</tr>
+<tr>
+<td><code>EUNAVAILABLE</code></td>
+<td>The keychain isn&#39;t available, e.g. before you&#39;ve logged in</td>
+</tr>
+<tr>
+<td><code>ENOENT</code></td>
+<td>A file to import can&#39;t be read</td>
+</tr>
+<tr>
+<td><code>EEXIST</code></td>
+<td>A certificate or private key to import is already stored under another name</td>
+</tr>
+<tr>
+<td><code>EKEYCHAIN</code></td>
+<td>Any other keychain error. The message includes its <code>OSStatus</code>, which is also in the <code>status</code> property</td>
+</tr>
+</tbody></table>
+<h2>Quick start</h2>
+<p>Store a secret once, from the Console:</p>
+<pre><code class="language-js">hs.keychain.set(&quot;api.example.com&quot;, &quot;me&quot;, &quot;my-api-token&quot;)
+</code></pre>
+<p>Then use it in your config:</p>
+<pre><code class="language-js">hs.keychain.get(&quot;api.example.com&quot;, &quot;me&quot;).then(token =&gt; {
+    return fetch(&quot;https://api.example.com/things&quot;, {
+        headers: { Authorization: `Bearer ${token}` }
+    })
+}).then(response =&gt; response.json())
+  .then(things =&gt; console.log(`${things.length} things`))
+  .catch(err =&gt; console.error(err.message))
+</code></pre>
+<h2>HTTP basic authentication</h2>
+<pre><code class="language-js">const user = &quot;me&quot;
+hs.keychain.get(&quot;intranet.example.com&quot;, user).then(password =&gt; {
+    return fetch(&quot;https://intranet.example.com/status&quot;, {
+        headers: { Authorization: &quot;Basic &quot; + hs.hashing.base64Encode(`${user}:${password}`) }
+    })
+}).then(response =&gt; console.log(`Status: ${response.status}`))
+  .catch(err =&gt; console.error(err.message))
+</code></pre>
+<h2>Certificates</h2>
+<p>Certificates, and certificates with their private keys (identities), can be stored under a
+name of your choosing, and then used by name for TLS, so neither the certificate files nor
+their passphrases have to stay on disk or in your config:</p>
+<ul>
+<li><code>hs.httpserver</code>&#39;s <code>setTLSFromKeychain(name)</code> and <code>hs.socket</code>&#39;s
+<code>enableServerTLSFromKeychain(name)</code> serve TLS with an identity</li>
+<li><code>hs.mqtt</code>&#39;s <code>caCertificate: &quot;keychain:&lt;name&gt;&quot;</code> option trusts certificates, and its
+<code>clientCertificate: &quot;keychain:&lt;name&gt;&quot;</code> option identifies the client with an identity</li>
+</ul>
+<p>Those look for a certificate stored here first, then for one in your login keychain.</p>
+<pre><code class="language-js">// Once, from the Console:
+hs.keychain.importIdentity(&quot;my server&quot;, &quot;~/Downloads/server.p12&quot;, &quot;the passphrase&quot;)
+
+// Then in your config:
+const server = hs.httpserver.create().setPort(8443).setTLSFromKeychain(&quot;my server&quot;)
+</code></pre>
+</div>
+
+
+
+
+<h2 class="section-heading">Properties</h2>
+    <div class="property" id="isAvailable">
+        <h3><a href="#isAvailable">hs.keychain.isAvailable</a></h3>
+        <div class="prop-type">boolean</div>
+        <div class="description"><p>Whether this copy of Hammerspoon 2 can use the keychain. Copies built without code
+signing (such as development builds made with signing turned off) can&#39;t, and every
+other function then throws an <code>ENOENTITLEMENT</code> error.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L104" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:104</a>
+        </div>
+    </div>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="set">
+        <h3><a href="#set">hs.keychain.set(service, account, secret, options) -> None</a></h3>
+
+        <div class="description"><p>Store a secret, replacing any secret already stored for the same service and account.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.keychain.set(service, account, secret, options) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">service</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">What the secret is for, such as a host name or a Spoon&#39;s name. Can&#39;t be empty.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">account</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Whose secret it is, such as a user name. Can&#39;t be empty.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">secret</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The secret itself</td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to store the secret</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">label</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A name for the secret, shown by <code>items()</code></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">comment</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A note about the secret, shown by <code>items()</code></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">requireUserPresence</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Ask you to authenticate (with Touch ID, an Apple Watch, or your password) each time the secret is read. Such secrets aren&#39;t listed by <code>items()</code>, but can be replaced and removed without authenticating. Defaults to false.</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">synchronizable</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Sync the secret to your other Macs through iCloud Keychain. Defaults to false. Can&#39;t be combined with <code>requireUserPresence</code>.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.keychain.set(&quot;TOTP&quot;, &quot;github&quot;, &quot;JBSWY3DPEHPK3PXP&quot;, { label: &quot;GitHub 2FA seed&quot; })
+    hs.keychain.set(&quot;bank.example.com&quot;, &quot;me&quot;, &quot;hunter2&quot;, { requireUserPresence: true })
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L128" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:128</a>
+        </div>
+    </div>
+    <div class="method" id="get">
+        <h3><a href="#get">hs.keychain.get(service, account, reason) -> Promise&lt;string|null&gt;</a></h3>
+
+        <div class="description"><p>Read a secret. If it was stored with <code>requireUserPresence</code>, macOS asks you to
+authenticate first, and the Promise settles once you have.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.keychain.get(service, account, reason) -> Promise&lt;string|null&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">service</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The service the secret was stored with</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">account</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The account the secret was stored with</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">reason</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Why the secret is needed, shown in the authentication prompt, as in &quot;Hammerspoon 2 is trying to <em>reason</em>&quot;</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;string|null&gt;</div>
+        <div class="return-desc">A Promise that resolves to the secret, or null if there&#39;s no secret for that service and account, and rejects with an <code>Error</code> if it can&#39;t be read (e.g. with code <code>ECANCELED</code> if you cancel the authentication prompt)</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.keychain.get(&quot;TOTP&quot;, &quot;github&quot;, &quot;show your GitHub code&quot;)
+    .then(seed =&gt; {
+        if (seed === null) console.log(&quot;No seed stored&quot;)
+        else console.log(`The seed is ${seed.length} characters long`)
+    })
+    .catch(err =&gt; console.error(err.message))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L148" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:148</a>
+        </div>
+    </div>
+    <div class="method" id="remove">
+        <h3><a href="#remove">hs.keychain.remove(service, account) -> boolean</a></h3>
+
+        <div class="description"><p>Remove a secret</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.keychain.remove(service, account) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">service</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The service the secret was stored with</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">account</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The account the secret was stored with</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the secret was removed, false if there was no such secret</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    if (!hs.keychain.remove(&quot;TOTP&quot;, &quot;github&quot;)) console.log(&quot;There was no such secret&quot;)
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L163" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:163</a>
+        </div>
+    </div>
+    <div class="method" id="items">
+        <h3><a href="#items">hs.keychain.items(service) -> Array&lt;object&gt;</a></h3>
+
+        <div class="description"><p>List the stored secrets, without the secrets themselves. Secrets stored with
+<code>requireUserPresence</code> aren&#39;t listed, because macOS won&#39;t reveal anything about them,
+not even that they exist, until you authenticate, and listing never asks you to.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.keychain.items(service) -> Array&lt;{service: string, account: string, label?: string, comment?: string, created?: Date, modified?: Date, synchronizable: boolean}&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">service</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">Only list the secrets for this service. Lists every secret if omitted.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Array&lt;object&gt;</div>
+        <div class="return-desc">The stored secrets, sorted by service and then account</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">service</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">account</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">label</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">comment</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">created</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">Date</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">modified</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">Date</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">synchronizable</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    const accounts = hs.keychain.items(&quot;TOTP&quot;).map(item =&gt; item.account)
+    console.log(`TOTP seeds are stored for: ${accounts.join(&quot;, &quot;)}`)
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L181" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:181</a>
+        </div>
+    </div>
+    <div class="method" id="importIdentity">
+        <h3><a href="#importIdentity">hs.keychain.importIdentity(name, path, passphrase) -> None</a></h3>
+
+        <div class="description"><p>Store a certificate and its private key (an identity) from a PKCS#12 (<code>.p12</code>) file,
+replacing any certificates already stored under the same name. Once stored, the private key
+can be used for TLS, but can&#39;t be read back out. The file can be deleted afterwards.</p>
+<p>A PKCS#12 file can be exported from Keychain Access, or made from a certificate and key
+with <code>openssl pkcs12 -export -in cert.pem -inkey key.pem -out identity.p12</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.keychain.importIdentity(name, path, passphrase) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The name to store it under, which is how other modules find it. Can&#39;t be empty.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">path</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The path of the PKCS#12 file</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">passphrase</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The file&#39;s passphrase, if it has one</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.keychain.importIdentity(&quot;my server&quot;, &quot;~/Downloads/server.p12&quot;, &quot;the passphrase&quot;)
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L201" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:201</a>
+        </div>
+    </div>
+    <div class="method" id="importCertificate">
+        <h3><a href="#importCertificate">hs.keychain.importCertificate(name, path) -> None</a></h3>
+
+        <div class="description"><p>Store the certificates in a PEM or DER file, such as a private certificate authority&#39;s, so
+other modules can trust them, replacing any certificates already stored under the same name.
+A PEM file may hold several certificates, which are all stored under the name.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.keychain.importCertificate(name, path) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The name to store them under, which is how other modules find them. Can&#39;t be empty.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">path</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The path of the PEM or DER file</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.keychain.importCertificate(&quot;home CA&quot;, &quot;~/Downloads/ca.pem&quot;)
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L217" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:217</a>
+        </div>
+    </div>
+    <div class="method" id="removeCertificate">
+        <h3><a href="#removeCertificate">hs.keychain.removeCertificate(name) -> boolean</a></h3>
+
+        <div class="description"><p>Remove the certificates, and any private key, stored under a name</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.keychain.removeCertificate(name) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The name they were stored under</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if they were removed, false if nothing was stored under that name</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    if (!hs.keychain.removeCertificate(&quot;my server&quot;)) console.log(&quot;There was no such certificate&quot;)
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L231" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:231</a>
+        </div>
+    </div>
+    <div class="method" id="certificates">
+        <h3><a href="#certificates">hs.keychain.certificates() -> Array&lt;object&gt;</a></h3>
+
+        <div class="description"><p>List the stored certificates</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.keychain.certificates() -> Array&lt;{name: string, subject?: string, expires?: Date, hasPrivateKey: boolean}&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Array&lt;object&gt;</div>
+        <div class="return-desc">The stored certificates, sorted by name. <code>subject</code> is the certificate&#39;s subject, usually its common name, and <code>hasPrivateKey</code> is true for an identity stored with <code>importIdentity()</code>.</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">subject</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">expires</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">Date</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">hasPrivateKey</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    for (const cert of hs.keychain.certificates()) {
+        console.log(`${cert.name}: ${cert.subject}, expires ${cert.expires}`)
+    }
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.keychain/HSKeychainModule.swift#L248" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.keychain/HSKeychainModule.swift:248</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.keychain');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

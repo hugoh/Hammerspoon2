@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.canvas - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.canvas</span>
+</nav>
+<div class="page-header">
+    <h1>hs.canvas</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><h1>hs.canvas</h1>
+<p><strong>A low-level, absolutely-positioned drawing surface</strong></p>
+<p><code>hs.canvas</code> mirrors v1 Hammerspoon&#39;s <code>hs.canvas</code> module: elements are plain JS
+objects (mirroring v1&#39;s Lua tables) describing shapes (<code>rectangle</code>, <code>circle</code>,
+<code>oval</code>, <code>text</code>) with a <code>fill</code>/<code>stroke</code>/<code>strokeAndFill</code>/<code>clip</code>/<code>build</code>/<code>skip</code> action
+pipeline. This is a different tool from <code>hs.ui</code>, which is a SwiftUI stack/layout
+builder for app-like interfaces -- reach for <code>hs.canvas</code> when you need absolute
+positioning, clipped/composited shapes, or direct window-level/Spaces control.</p>
+<h2>Coordinates</h2>
+<p>A canvas&#39;s <strong>window position</strong> (<code>create({x, y, w, h})</code>, <code>frame()</code>, <code>setFrame()</code>,
+<code>topLeft()</code>) uses the same screen coordinates as <code>hs.screen</code>, <code>hs.window</code> and
+<code>hs.ui.window</code>: <code>y = 0</code> is the <em>top</em> of the primary screen, and <code>y</code> increases downward.
+You can pass a window&#39;s or screen&#39;s <code>frame</code> straight to <code>create()</code> or <code>setFrame()</code>.</p>
+<p><strong>Element content</strong> positioned <em>inside</em> a canvas -- every <code>frame</code>, <code>center</code>, and
+<code>coordinates</code> value you pass to <code>appendElements()</code> and friends -- is relative to the
+canvas: <code>{x: 0, y: 0}</code> is the canvas&#39;s top-left corner, and <code>y</code> increases downward.</p>
+<h2>Example: a rounded screen corner overlay</h2>
+<pre><code class="language-javascript">const radius = 12
+const corner = hs.canvas.create({x: 0, y: 0, w: radius, h: radius})
+corner.appendElements([
+    { action: &quot;build&quot;, type: &quot;rectangle&quot; },
+    { action: &quot;clip&quot;, type: &quot;circle&quot;, center: {x: radius, y: radius}, radius: radius, reversePath: true },
+    { action: &quot;fill&quot;, type: &quot;rectangle&quot;, fillColor: { alpha: 1 } },
+    { type: &quot;resetClip&quot; }
+])
+corner.levelValue(hs.canvas.windowLevels.screenSaver + 1)
+corner.behavior(&quot;canJoinAllSpaces&quot;)
+corner.show()
+</code></pre>
+</div>
+
+<h2 class="section-heading">Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">This module provides the following types:</p>
+<ul class="type-list">
+    <li>
+        <a href="HSCanvas.html">HSCanvas</a>
+    </li>
+</ul>
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSCanvasElement">
+    <h3><a href="#HSCanvasElement">HSCanvasElement</a></h3>
+    <div class="description"><p>One element drawn on a canvas. Only <code>type</code> is required; see the canvas guide for what each attribute does and which element types read it. Positions and sizes are numbers of points, or percentage strings such as <code>&quot;50%&quot;</code> of the canvas&#39;s size</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">type</span></td>
+    <td class="param-type">&quot;rectangle&quot; | &quot;circle&quot; | &quot;oval&quot; | &quot;arc&quot; | &quot;ellipticalArc&quot; | &quot;segments&quot; | &quot;points&quot; | &quot;text&quot; | &quot;image&quot; | &quot;canvas&quot; | &quot;resetClip&quot;</td>
+    <td class="param-desc">The kind of element</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">action</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;fill&quot; | &quot;stroke&quot; | &quot;strokeAndFill&quot; | &quot;build&quot; | &quot;clip&quot; | &quot;skip&quot;</td>
+    <td class="param-desc">How the element&#39;s shape is drawn. Defaults to <code>&quot;strokeAndFill&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">compositeRule</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A blend mode for this element only, one of the names in <code>hs.canvas.compositeTypes</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">any</td>
+    <td class="param-desc">Your own value for the element, passed back to mouse callbacks</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">trackMouseDown</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Report left mouse button presses on the element to the mouse callback</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">trackMouseUp</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Report left mouse button releases on the element to the mouse callback</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">trackRightMouseDown</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Report right mouse button presses on the element to the mouse callback</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">trackRightMouseUp</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Report right mouse button releases on the element to the mouse callback</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">trackMouseEnterExit</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Report the mouse entering and leaving the element to the mouse callback</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">trackMouseMove</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Report the mouse moving over the element to the mouse callback</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rotation</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Degrees to rotate the element by, about <code>rotationPoint</code></td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">rotationPoint</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">The point to rotate about. Defaults to the centre of the element&#39;s bounds</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">x</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">y</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">transformation</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">An affine transformation matrix, used instead of <code>rotation</code>. Missing entries are the identity matrix&#39;s</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">m11</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">m12</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">m21</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">m22</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">tX</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">tY</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">windingRule</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;nonZero&quot; | &quot;evenOdd&quot;</td>
+    <td class="param-desc">How overlapping parts of a built-up path are filled. Defaults to <code>&quot;nonZero&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">fillColor</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | <a href="HSColor.html">HSColor</a> | <a href="hs.canvas.html#HSCanvasColor">HSCanvasColor</a></td>
+    <td class="param-desc">The colour to fill the shape with</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">strokeColor</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | <a href="HSColor.html">HSColor</a> | <a href="hs.canvas.html#HSCanvasColor">HSCanvasColor</a></td>
+    <td class="param-desc">The colour to outline the shape with</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">strokeWidth</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The width of the shape&#39;s outline</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">fillGradient</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;linear&quot; | &quot;radial&quot;</td>
+    <td class="param-desc">Fill with a gradient instead of <code>fillColor</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">fillGradientColors</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">(string | <a href="HSColor.html">HSColor</a> | <a href="hs.canvas.html#HSCanvasColor">HSCanvasColor</a>)[]</td>
+    <td class="param-desc">The gradient&#39;s colours, at least two, evenly spaced</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">fillGradientAngle</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The angle of a linear gradient, in degrees. Defaults to <code>0</code></td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">fillGradientCenter</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">The centre of a radial gradient. Defaults to the centre of the shape&#39;s bounds</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">x</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">y</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frame</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">The bounds of a <code>rectangle</code>, <code>oval</code>, <code>ellipticalArc</code>, <code>text</code>, <code>image</code> or <code>canvas</code>. Defaults to the whole canvas; a missing <code>x</code> or <code>y</code> is <code>0</code>, and a missing <code>w</code> or <code>h</code> is the canvas&#39;s</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">x</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">y</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">w</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">h</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">roundedRectRadii</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | {xRadius?: number, yRadius?: number}</td>
+    <td class="param-desc">The corner radius of a <code>rectangle</code></td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">center</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc">The centre of a <code>circle</code> or <code>arc</code>. Defaults to the centre of the canvas</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">x</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">y</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">radius</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc">The radius of a <code>circle</code> or <code>arc</code>. Defaults to half the canvas&#39;s shorter side</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">reversePath</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Reverse the direction of a <code>circle</code>&#39;s path, to cut a hole with <code>build</code> and <code>clip</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">startAngle</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Where an <code>arc</code> or <code>ellipticalArc</code> starts, in degrees. Defaults to <code>0</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">endAngle</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Where an <code>arc</code> or <code>ellipticalArc</code> ends, in degrees. Defaults to <code>360</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">arcClockwise</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Draw an <code>arc</code> or <code>ellipticalArc</code> clockwise. Defaults to <code>false</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">arcRadii</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Also draw the lines from an <code>arc</code>&#39;s centre to its ends. Defaults to <code>false</code></td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">coordinates</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object[]</td>
+    <td class="param-desc">The points of a <code>segments</code> or <code>points</code> element. <code>c1x</code>/<code>c1y</code>/<code>c2x</code>/<code>c2y</code> curve a segment into its point</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">x</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">y</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">c1x</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">c1y</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">c2x</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">c2y</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number | string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">closed</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Join the last point of a <code>segments</code> element back to its first. Defaults to <code>false</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">text</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The text of a <code>text</code> element</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">textSize</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The text&#39;s font size. Defaults to <code>27</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">textColor</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string | <a href="HSColor.html">HSColor</a> | <a href="hs.canvas.html#HSCanvasColor">HSCanvasColor</a></td>
+    <td class="param-desc">The text&#39;s colour. Defaults to black</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">textFont</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The PostScript name of the text&#39;s font, e.g. <code>&quot;Menlo-Bold&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">textWeight</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;thin&quot; | &quot;ultraLight&quot; | &quot;light&quot; | &quot;regular&quot; | &quot;medium&quot; | &quot;semibold&quot; | &quot;bold&quot; | &quot;heavy&quot; | &quot;black&quot;</td>
+    <td class="param-desc">The text&#39;s weight, if <code>textFont</code> isn&#39;t set</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">textDesign</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;monospaced&quot; | &quot;rounded&quot; | &quot;serif&quot;</td>
+    <td class="param-desc">The design of the system font, if <code>textFont</code> isn&#39;t set</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">textItalic</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether the text is italic</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">textAlignment</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;left&quot; | &quot;right&quot; | &quot;center&quot; | &quot;justified&quot; | &quot;natural&quot;</td>
+    <td class="param-desc">How the text is aligned. Defaults to <code>&quot;natural&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">textLineBreak</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;wordWrap&quot; | &quot;charWrap&quot; | &quot;clip&quot; | &quot;truncateHead&quot; | &quot;truncateMiddle&quot; | &quot;truncateTail&quot;</td>
+    <td class="param-desc">How text that doesn&#39;t fit is wrapped or cut. Defaults to <code>&quot;wordWrap&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">image</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSImage.html">HSImage</a></td>
+    <td class="param-desc">The image of an <code>image</code> element</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">imageAlpha</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The image&#39;s opacity. Defaults to <code>1</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">imageScaling</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;none&quot; | &quot;scaleToFit&quot; | &quot;scaleProportionally&quot; | &quot;shrinkToFit&quot;</td>
+    <td class="param-desc">How the image is scaled to its frame. Defaults to <code>&quot;scaleProportionally&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">imageAlignment</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;center&quot; | &quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; | &quot;topLeft&quot; | &quot;topRight&quot; | &quot;bottomLeft&quot; | &quot;bottomRight&quot;</td>
+    <td class="param-desc">Where the image sits in its frame. Defaults to <code>&quot;center&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">canvas</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSCanvas.html">HSCanvas</a></td>
+    <td class="param-desc">The canvas a <code>canvas</code> element draws</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">canvasAlpha</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The nested canvas&#39;s opacity. Defaults to <code>1</code></td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="property object-type" id="HSCanvasColor">
+    <h3><a href="#HSCanvasColor">HSCanvasColor</a></h3>
+    <div class="description"><p>A colour as an object, as <code>hs.drawing.color</code> took them in Hammerspoon 1. Components are from <code>0</code> to <code>1</code>; ones you leave out are <code>0</code>, except <code>alpha</code>, which is <code>1</code>. The first of <code>list</code>/<code>name</code>, <code>hex</code>, <code>white</code> and <code>hue</code>/<code>saturation</code>/<code>brightness</code> that&#39;s present is used, otherwise <code>red</code>/<code>green</code>/<code>blue</code></p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">red</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">green</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">blue</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">alpha</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">hue</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">saturation</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">brightness</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">white</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">hex</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A hex colour, e.g. <code>&quot;#4A90E2&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">list</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The name of a system colour list, e.g. <code>&quot;Apple&quot;</code></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The name of a colour in <code>list</code></td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<h2 class="section-heading">Properties</h2>
+    <div class="property" id="windowLevels">
+        <h3><a href="#windowLevels">hs.canvas.windowLevels</a></h3>
+        <div class="prop-type">{[key: string]: number}</div>
+        <div class="description"><p>Named window levels, exposed as raw numeric values (not opaque strings) so
+scripts can do arithmetic on them, matching v1 behavior.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.canvas/HSCanvasModule.swift#L54" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.canvas/HSCanvasModule.swift:54</a>
+        </div>
+    </div>
+    <div class="property" id="windowBehaviors">
+        <h3><a href="#windowBehaviors">hs.canvas.windowBehaviors</a></h3>
+        <div class="prop-type">{[key: string]: number}</div>
+        <div class="description"><p>Named window Spaces/Exposé collection behaviors, exposed as raw numeric bit values.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.canvas/HSCanvasModule.swift#L61" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.canvas/HSCanvasModule.swift:61</a>
+        </div>
+    </div>
+    <div class="property" id="compositeTypes">
+        <h3><a href="#compositeTypes">hs.canvas.compositeTypes</a></h3>
+        <div class="prop-type">{[key: string]: string}</div>
+        <div class="description"><p>Named compositing/blend rules usable as an element&#39;s <code>compositeRule</code> attribute.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.canvas/HSCanvasModule.swift#L68" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.canvas/HSCanvasModule.swift:68</a>
+        </div>
+    </div>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="create">
+        <h3><a href="#create">hs.canvas.create(rect) -> HSCanvas</a></h3>
+
+        <div class="description"><p>Create a new canvas</p>
+<p>Named <code>create()</code> rather than v1&#39;s <code>new()</code> -- <code>new</code> cannot be used as a
+JavaScriptCore-exported method name (it collides with the JS <code>new</code> operator
+keyword at the bridging layer), and this codebase&#39;s conventions additionally
+forbid method names starting with <code>new</code>/<code>alloc</code>/<code>copy</code> (an ARC/ObjC hazard).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.canvas.create(rect) -> HSCanvas</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rect</span></td>
+    <td class="param-type"><a href="HSRect.html">HSRect</a> | {x: number, y: number, w: number, h: number}</td>
+    <td class="param-desc">The canvas window&#39;s frame: an HSRect (e.g. a window&#39;s or screen&#39;s <code>frame</code>) or a <code>{x, y, w, h}</code> dictionary, with <code>y = 0</code> at the top of the primary screen</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSCanvas.html">HSCanvas</a></div>
+        <div class="return-desc">A new HSCanvas, not yet shown</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const c = hs.canvas.create({x: 100, y: 100, w: 200, h: 200})
+const overlay = hs.canvas.create(hs.window.focusedWindow().frame)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.canvas/HSCanvasModule.swift#L83" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.canvas/HSCanvasModule.swift:83</a>
+        </div>
+    </div>
+    <div class="method" id="animate">
+        <h3><a href="#animate">hs.canvas.animate(options, changes) -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Animate changes to one or more canvases</p>
+<p>Calls <code>changes</code> straight away, and animates every change it makes to a canvas from
+its current value to the new one, over <code>options.duration</code> seconds. The changes can be
+to any number of elements, on any number of canvases, and all animate together.</p>
+<p>Inside <code>changes</code>, these animate:</p>
+<ul>
+<li>element attributes set with <code>setElementAttribute()</code>, <code>assignElement()</code> (each attribute
+that differs), <code>rotateElement()</code>, <code>rotateElementAroundPoint()</code> and
+<code>setElementTransformation()</code>: <code>frame</code>, <code>center</code>, <code>radius</code>, <code>coordinates</code> (with the same
+number of points), <code>rotation</code>, <code>rotationPoint</code>, <code>transformation</code>, <code>strokeWidth</code>,
+<code>startAngle</code>, <code>endAngle</code>, <code>roundedRectRadii</code>, <code>textSize</code>, <code>imageAlpha</code>, <code>canvasAlpha</code>,
+<code>fillColor</code>, <code>strokeColor</code>, <code>textColor</code>, <code>fillGradientColors</code> (with the same number of
+colors), <code>fillGradientAngle</code> and <code>fillGradientCenter</code></li>
+<li><code>setTransformation()</code> and <code>clearTransformation()</code></li>
+<li>the window, with <code>setFrame()</code>, <code>setTopLeft()</code>, <code>setSize()</code> and <code>setAlpha()</code>, while the
+canvas is showing</li>
+</ul>
+<p>Everything else (e.g. <code>text</code>, <code>type</code>, <code>action</code>, or adding and removing elements) changes
+immediately, as it does outside <code>animate()</code>. A number and a percentage animate between
+each other (e.g. a <code>frame</code> width of <code>&quot;100%&quot;</code> to <code>50</code>).</p>
+<p>Getters return the new values as soon as <code>changes</code> returns, not the values being drawn
+part way through the animation. Mouse tracking follows what&#39;s drawn.</p>
+<p>Changing an attribute that&#39;s already animating (inside or outside another <code>animate()</code>)
+replaces that animation, starting from where it had got to on screen. Calls can be
+nested: changes inside a nested call use its options.</p>
+<p>If <code>changes</code> throws, the error propagates to the caller, and the changes made before
+the error still animate.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.canvas.animate(options, changes) -> Promise&lt;boolean&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span></td>
+    <td class="param-type">object</td>
+    <td class="param-desc"><code>{duration, curve}</code>. <code>duration</code> is in seconds (default 0.25; 0 makes the changes without animating them). <code>curve</code> is <code>&quot;linear&quot;</code>, <code>&quot;easeIn&quot;</code>, <code>&quot;easeOut&quot;</code>, <code>&quot;easeInOut&quot;</code> (the default), or a cubic bezier <code>[x1, y1, x2, y2]</code> like CSS&#39;s <code>cubic-bezier()</code>, with <code>x1</code> and <code>x2</code> between 0 and 1</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">duration</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">curve</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">&quot;linear&quot; | &quot;easeIn&quot; | &quot;easeOut&quot; | &quot;easeInOut&quot; | [number, number, number, number]</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">changes</span></td>
+    <td class="param-type">() =&gt; void</td>
+    <td class="param-desc">A function that changes canvases</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves once the animation has finished: <code>true</code> if every change ran to completion, or <code>false</code> if any was interrupted (by another change to the same attribute, its element or attribute being removed, or its canvas being destroyed)</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const c = hs.canvas.create({x: 100, y: 100, w: 400, h: 300}).show()
+c.appendElements([{type: &quot;rectangle&quot;, frame: {x: 10, y: 10, w: 50, h: 50}, fillColor: &quot;#3366FF&quot;}])
+
+// Move, resize, recolour and rotate the rectangle, and move the canvas, all at once
+hs.canvas.animate({duration: 0.6, curve: &quot;easeInOut&quot;}, () =&gt; {
+    c.setElementAttribute(0, &quot;frame&quot;, {x: 300, y: 200, w: 80, h: 80})
+    c.setElementAttribute(0, &quot;fillColor&quot;, {red: 1, green: 0.3, blue: 0})
+    c.rotateElement(0, 45)
+    c.setTopLeft({x: 200, y: 150})
+}).then(finished =&gt; console.log(&quot;Finished: &quot; + finished))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.canvas/HSCanvasModule.swift#L133" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.canvas/HSCanvasModule.swift:133</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.canvas');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSScreen - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">HSScreen</span>
+</nav>
+<div class="page-header">
+    <h1>HSScreen</h1>
+    <span class="page-badge">Type</span>
+</div>
+
+<div class="module-description"><p>An object representing a single display attached to the system.</p>
+<h2>Coordinate system</h2>
+<p>All geometry is returned in <strong>Hammerspoon screen coordinates</strong>: the origin <code>(0, 0)</code>
+is at the top-left of the primary display, and <code>y</code> increases downward.
+This matches Hammerspoon v1 and is the inverse of the raw macOS/CoreGraphics convention.</p>
+<h2>Examples</h2>
+<pre><code class="language-javascript">const s = hs.screen.main();
+console.log(s.name);               // e.g. &quot;Built-in Retina Display&quot;
+console.log(s.frame.w);            // usable width in points
+
+console.log(s.mode.width, s.mode.scale); // e.g. 1440, 2
+
+s.desktopImage = &quot;/Users/me/wallpaper.jpg&quot;;
+</code></pre>
+</div>
+
+<h2 class="section-heading">Properties</h2>
+    <div class="property" id="id">
+        <h3><a href="#id">id</a></h3>
+        <div class="prop-type">number</div>
+        <div class="description"><p>Unique display identifier (matches <code>CGDirectDisplayID</code>).</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L58" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:58</a>
+        </div>
+    </div>
+    <div class="property" id="name">
+        <h3><a href="#name">name</a></h3>
+        <div class="prop-type">string</div>
+        <div class="description"><p>The manufacturer-assigned localized display name.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L66" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:66</a>
+        </div>
+    </div>
+    <div class="property" id="uuid">
+        <h3><a href="#uuid">uuid</a></h3>
+        <div class="prop-type">string</div>
+        <div class="description"><p>The display&#39;s UUID string.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L74" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:74</a>
+        </div>
+    </div>
+    <div class="property" id="frame">
+        <h3><a href="#frame">frame</a></h3>
+        <div class="prop-type"><a href="HSRect.html">HSRect</a></div>
+        <div class="description"><p>The usable screen area in Hammerspoon coordinates, excluding the menu bar and Dock.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L84" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:84</a>
+        </div>
+    </div>
+    <div class="property" id="fullFrame">
+        <h3><a href="#fullFrame">fullFrame</a></h3>
+        <div class="prop-type"><a href="HSRect.html">HSRect</a></div>
+        <div class="description"><p>The full screen area in Hammerspoon coordinates, including menu bar and Dock regions.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L92" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:92</a>
+        </div>
+    </div>
+    <div class="property" id="position">
+        <h3><a href="#position">position</a></h3>
+        <div class="prop-type"><a href="HSPoint.html">HSPoint</a></div>
+        <div class="description"><p>The screen&#39;s top-left corner in global Hammerspoon coordinates.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L100" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:100</a>
+        </div>
+    </div>
+    <div class="property" id="mode">
+        <h3><a href="#mode">mode</a></h3>
+        <div class="prop-type"><a href="hs.screen.html#HSScreenMode">HSScreenMode</a></div>
+        <div class="description"><p>The currently active display mode.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L110" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:110</a>
+        </div>
+    </div>
+    <div class="property" id="availableModes">
+        <h3><a href="#availableModes">availableModes</a></h3>
+        <div class="prop-type"><a href="hs.screen.html#HSScreenMode">HSScreenMode</a>[]</div>
+        <div class="description"><p>All display modes supported by this screen.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L118" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:118</a>
+        </div>
+    </div>
+    <div class="property" id="rotation">
+        <h3><a href="#rotation">rotation</a></h3>
+        <div class="prop-type">number</div>
+        <div class="description"><p>The current screen rotation in degrees (0, 90, 180, or 270).</p>
+<p>Assign one of <code>0</code>, <code>90</code>, <code>180</code>, or <code>270</code> to rotate the display.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L147" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:147</a>
+        </div>
+    </div>
+    <div class="property" id="desktopImage">
+        <h3><a href="#desktopImage">desktopImage</a></h3>
+        <div class="prop-type">string</div>
+        <div class="description"><p>The URL string of the current desktop background image for this screen, or <code>null</code>.</p>
+<p>Assign a new absolute file path or <code>file://</code> URL string to change the wallpaper.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L293" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:293</a>
+        </div>
+    </div>
+    <div class="property" id="ambientLight">
+        <h3><a href="#ambientLight">ambientLight</a></h3>
+        <div class="prop-type">NSNumber</div>
+        <div class="description"><p>The ambient light level measured by this display&#39;s built-in sensor, in lux.</p>
+<p>Returns <code>null</code> if the display does not have an ambient light sensor or if the
+reading is currently unavailable.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L307" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:307</a>
+        </div>
+    </div>
+    <div class="property" id="spaces">
+        <h3><a href="#spaces">spaces</a></h3>
+        <div class="prop-type"><a href="HSSpace.html">HSSpace</a>[]</div>
+        <div class="description"><p>The screen&#39;s spaces (its desktops and fullscreen apps), in the order Mission Control shows
+them. Empty if Spaces are unavailable (see <code>hs.screen.spacesAvailable()</code>).</p>
+<p>This relies on &quot;Displays have separate Spaces&quot; being turned on in System Settings →
+Desktop &amp; Dock, which is macOS&#39;s default. If it&#39;s off, all screens share one set of
+spaces, so every screen reports the same ones.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L391" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:391</a>
+        </div>
+    </div>
+    <div class="property" id="currentSpace">
+        <h3><a href="#currentSpace">currentSpace</a></h3>
+        <div class="prop-type"><a href="HSSpace.html">HSSpace</a></div>
+        <div class="description"><p>The space the screen is showing, or <code>null</code> if Spaces are unavailable</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L398" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:398</a>
+        </div>
+    </div>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="setMode">
+        <h3>
+<a href="#setMode">setMode(width, height, scale, frequency) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Switch to the given display mode.</p>
+<p>Pass <code>0</code> for <code>scale</code> or <code>frequency</code> to match any value.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">setMode(width, height, scale, frequency) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">width</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Horizontal resolution in pixels.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">height</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Vertical resolution in pixels.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">scale</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Backing scale factor (e.g. <code>2</code> for HiDPI, <code>1</code> for non-HiDPI). Pass <code>0</code> to ignore.</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">frequency</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Refresh rate in Hz. Pass <code>0</code> to ignore.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> on success.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.screen.primary()
+s.setMode(1920, 1080, 1, 60)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L135" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:135</a>
+        </div>
+    </div>
+    <div class="method" id="snapshot">
+        <h3>
+<a href="#snapshot">snapshot() -> Promise&lt;HSImage&gt;</a>
+        </h3>
+
+        <div class="description"><p>Capture the current contents of this screen as an image.</p>
+<p>Requires <strong>Screen Recording</strong> permission.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">snapshot() -> Promise&lt;HSImage&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;<a href="HSImage.html">HSImage</a>&gt;</div>
+        <div class="return-desc">Resolves with the captured image, or rejects if the capture fails (e.g. permission denied).</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.screen.main().snapshot().then(img =&gt; img.saveToFile(&quot;/tmp/screen.png&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L160" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:160</a>
+        </div>
+    </div>
+    <div class="method" id="next">
+        <h3>
+<a href="#next">next() -> HSScreen</a>
+        </h3>
+
+        <div class="description"><p>The next screen in <code>hs.screen.all()</code> order, wrapping around.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">next() -> HSScreen</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSScreen.html">HSScreen</a></div>
+        <div class="return-desc">An HSScreen object</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const next = hs.screen.main().next()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L170" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:170</a>
+        </div>
+    </div>
+    <div class="method" id="previous">
+        <h3>
+<a href="#previous">previous() -> HSScreen</a>
+        </h3>
+
+        <div class="description"><p>The previous screen in <code>hs.screen.all()</code> order, wrapping around.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">previous() -> HSScreen</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSScreen.html">HSScreen</a></div>
+        <div class="return-desc">An HSScreen object</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const prev = hs.screen.main().previous()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L178" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:178</a>
+        </div>
+    </div>
+    <div class="method" id="toEast">
+        <h3>
+<a href="#toEast">toEast() -> HSScreen</a>
+        </h3>
+
+        <div class="description"><p>The nearest screen whose left edge is at or beyond this screen&#39;s right edge, or <code>null</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">toEast() -> HSScreen</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSScreen.html">HSScreen</a></div>
+        <div class="return-desc">An HSScreen object</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const right = hs.screen.main().toEast()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L186" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:186</a>
+        </div>
+    </div>
+    <div class="method" id="toWest">
+        <h3>
+<a href="#toWest">toWest() -> HSScreen</a>
+        </h3>
+
+        <div class="description"><p>The nearest screen whose right edge is at or before this screen&#39;s left edge, or <code>null</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">toWest() -> HSScreen</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSScreen.html">HSScreen</a></div>
+        <div class="return-desc">An HSScreen object</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const left = hs.screen.main().toWest()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L194" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:194</a>
+        </div>
+    </div>
+    <div class="method" id="toNorth">
+        <h3>
+<a href="#toNorth">toNorth() -> HSScreen</a>
+        </h3>
+
+        <div class="description"><p>The nearest screen that is physically above this screen, or <code>null</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">toNorth() -> HSScreen</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSScreen.html">HSScreen</a></div>
+        <div class="return-desc">An HSScreen object</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const above = hs.screen.main().toNorth()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L202" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:202</a>
+        </div>
+    </div>
+    <div class="method" id="toSouth">
+        <h3>
+<a href="#toSouth">toSouth() -> HSScreen</a>
+        </h3>
+
+        <div class="description"><p>The nearest screen that is physically below this screen, or <code>null</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">toSouth() -> HSScreen</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSScreen.html">HSScreen</a></div>
+        <div class="return-desc">An HSScreen object</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const below = hs.screen.main().toSouth()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L210" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:210</a>
+        </div>
+    </div>
+    <div class="method" id="setOrigin">
+        <h3>
+<a href="#setOrigin">setOrigin(x, y) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Move this screen so its top-left corner is at the given position in global Hammerspoon coordinates.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">setOrigin(x, y) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">x</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The X coordinate to move to</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">y</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The Y coordinate to move to</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> on success.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.screen.primary()
+s.setOrigin(0, 0)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L225" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:225</a>
+        </div>
+    </div>
+    <div class="method" id="setPrimary">
+        <h3>
+<a href="#setPrimary">setPrimary() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Designate this screen as the primary display (moves the menu bar here).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">setPrimary() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> on success.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.screen.all()[1].setPrimary()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L234" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:234</a>
+        </div>
+    </div>
+    <div class="method" id="mirrorOf">
+        <h3>
+<a href="#mirrorOf">mirrorOf(screen) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Configure this screen to mirror another screen.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">mirrorOf(screen) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">screen</span></td>
+    <td class="param-type"><a href="HSScreen.html">HSScreen</a></td>
+    <td class="param-desc">The screen to mirror.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> on success.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const all = hs.screen.all()
+all[1].mirrorOf(all[0])</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L245" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:245</a>
+        </div>
+    </div>
+    <div class="method" id="mirrorStop">
+        <h3>
+<a href="#mirrorStop">mirrorStop() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Stop mirroring, restoring this screen to an independent display.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">mirrorStop() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> on success.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.screen.all()[1].mirrorStop()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L254" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:254</a>
+        </div>
+    </div>
+    <div class="method" id="absoluteToLocal">
+        <h3>
+<a href="#absoluteToLocal">absoluteToLocal(rect) -> HSRect</a>
+        </h3>
+
+        <div class="description"><p>Convert a rect in global Hammerspoon coordinates to coordinates local to this screen.</p>
+<p>The result origin is relative to this screen&#39;s top-left corner.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">absoluteToLocal(rect) -> HSRect</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rect</span></td>
+    <td class="param-type"><a href="HSRect.html">HSRect</a></td>
+    <td class="param-desc">An <code>HSRect</code> in global Hammerspoon coordinates.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSRect.html">HSRect</a></div>
+        <div class="return-desc">The rect offset to be relative to this screen&#39;s top-left, or <code>null</code> if the input is invalid.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.screen.main()
+const local = s.absoluteToLocal({x: 1000, y: 500, w: 200, h: 100})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L269" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:269</a>
+        </div>
+    </div>
+    <div class="method" id="localToAbsolute">
+        <h3>
+<a href="#localToAbsolute">localToAbsolute(rect) -> HSRect</a>
+        </h3>
+
+        <div class="description"><p>Convert a rect in local screen coordinates to global Hammerspoon coordinates.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">localToAbsolute(rect) -> HSRect</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rect</span></td>
+    <td class="param-type"><a href="HSRect.html">HSRect</a></td>
+    <td class="param-desc">An <code>HSRect</code> relative to this screen&#39;s top-left corner.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSRect.html">HSRect</a></div>
+        <div class="return-desc">The rect in global Hammerspoon coordinates, or <code>null</code> if the input is invalid.</div>
+
+
+        <div class="card-section-label">Notes</div>
+        <div class="note">This uses private macOS APIs to set rotation.</div>
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const s = hs.screen.main()
+const abs = s.localToAbsolute({x: 10, y: 10, w: 100, h: 100})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L281" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:281</a>
+        </div>
+    </div>
+    <div class="method" id="getBrightness">
+        <h3>
+<a href="#getBrightness">getBrightness() -> NSNumber</a>
+        </h3>
+
+        <div class="description"><p>The current brightness of this display, from <code>0.0</code> (darkest) to <code>1.0</code> (brightest).</p>
+<p>Returns <code>null</code> if the display does not support software brightness control (e.g.
+most third-party monitors, which are controlled via DDC rather than software).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">getBrightness() -> NSNumber</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">NSNumber</div>
+        <div class="return-desc">A number from <code>0.0</code> to <code>1.0</code>, or <code>null</code> if unsupported.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const level = hs.screen.main().getBrightness()
+if (level !== null) console.log(&quot;Brightness: &quot; + level)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L322" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:322</a>
+        </div>
+    </div>
+    <div class="method" id="setBrightness">
+        <h3>
+<a href="#setBrightness">setBrightness(brightness) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Set the brightness of this display.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">setBrightness(brightness) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">brightness</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The desired brightness, from <code>0.0</code> (darkest) to <code>1.0</code> (brightest).</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> on success, <code>false</code> if the display does not support software brightness control.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.screen.main().setBrightness(0.5)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L332" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:332</a>
+        </div>
+    </div>
+    <div class="method" id="getGamma">
+        <h3>
+<a href="#getGamma">getGamma() -> HSScreenGamma | null</a>
+        </h3>
+
+        <div class="description"><p>The colours this screen currently shows white and black as, read from its colour transfer
+table.</p>
+<p>Without a <code>setGamma()</code> in effect this is normally white <code>{red: 1, green: 1, blue: 1}</code> and
+black <code>{red: 0, green: 0, blue: 0}</code>, though a display&#39;s ColorSync profile can make it differ.
+Returns <code>null</code> if the display has no transfer table that can be read.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">getGamma() -> HSScreenGamma | null</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="hs.screen.html#HSScreenGamma">HSScreenGamma</a> | null</div>
+        <div class="return-desc">The current whitepoint and blackpoint, or <code>null</code>.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const gamma = hs.screen.main().getGamma()
+if (gamma) console.log(&quot;White is shown as red &quot; + gamma.whitepoint.red)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L349" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:349</a>
+        </div>
+    </div>
+    <div class="method" id="setGamma">
+        <h3>
+<a href="#setGamma">setGamma(whitepoint, blackpoint) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Change the colours this screen shows white and black as, by scaling its colour transfer table.</p>
+<p>Every colour on the screen is scaled between the two: setting <code>whitepoint</code> to
+<code>{red: 1, green: 0.8, blue: 0.6}</code> gives the whole picture a warm tint, and setting both to
+<code>{red: 0, green: 0, blue: 0}</code> turns the picture fully black while the display, and the Mac,
+stay awake. A channel that&#39;s left out keeps its default (1 for the whitepoint, 0 for the
+blackpoint), and values outside <code>0</code>–<code>1</code> are clamped.</p>
+<p>macOS resets displays&#39; colours when the display configuration changes or the displays wake,
+so Hammerspoon applies the setting again after those. It also comes back when this display is
+disconnected and connected again (it&#39;s remembered by the display&#39;s <code>uuid</code>). It lasts until
+<code>hs.screen.restoreGamma()</code> is called, the configuration is reloaded, or Hammerspoon quits,
+which all put back macOS&#39;s own colours.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">setGamma(whitepoint, blackpoint) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">whitepoint</span></td>
+    <td class="param-type"><a href="hs.screen.html#HSScreenGammaPoint">HSScreenGammaPoint</a></td>
+    <td class="param-desc">The colour to show white as</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">blackpoint</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="hs.screen.html#HSScreenGammaPoint">HSScreenGammaPoint</a> | null</td>
+    <td class="param-desc">The colour to show black as; black if omitted</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> if the display accepted the change, otherwise <code>false</code>.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">// Black out the main screen for ten seconds
+const screen = hs.screen.main()
+screen.setGamma({red: 0, green: 0, blue: 0}, {red: 0, green: 0, blue: 0})
+hs.timer.doAfter(10, () =&gt; hs.screen.restoreGamma())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L375" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:375</a>
+        </div>
+    </div>
+    <div class="method" id="addSpace">
+        <h3>
+<a href="#addSpace">addSpace() -> Promise&lt;HSSpace&gt;</a>
+        </h3>
+
+        <div class="description"><p>Adds a desktop to the end of this screen&#39;s spaces, by opening Mission Control and
+clicking its add button. Needs Accessibility permission.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">addSpace() -> Promise&lt;HSSpace&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;<a href="HSSpace.html">HSSpace</a>&gt;</div>
+        <div class="return-desc">A Promise that resolves to the new desktop, or rejects with the reason it couldn&#39;t be added</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.screen.main().addSpace()
+    .then(space =&gt; space.goto())
+    .catch(err =&gt; console.error(err))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L410" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:410</a>
+        </div>
+    </div>
+    <div class="method" id="toJSON">
+        <h3>
+<a href="#toJSON">toJSON() -> object</a>
+        </h3>
+
+        <div class="description"><p>Returns a plain object describing this screen, for JSON serialisation</p>
+<p><code>JSON.stringify()</code> calls this automatically, so you rarely need to call it yourself.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">toJSON() -> {id: number, name: string, uuid: string, frame: HSRect, fullFrame: HSRect, position: HSPoint, mode: HSScreenMode, rotation: number}</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object</div>
+        <div class="return-desc">An object with the values of the screen&#39;s properties of the same names</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">name</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">uuid</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">frame</span></td>
+    <td class="param-type"><a href="HSRect.html">HSRect</a></td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">fullFrame</span></td>
+    <td class="param-type"><a href="HSRect.html">HSRect</a></td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">position</span></td>
+    <td class="param-type"><a href="HSPoint.html">HSPoint</a></td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">mode</span></td>
+    <td class="param-type"><a href="hs.screen.html#HSScreenMode">HSScreenMode</a></td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rotation</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(JSON.stringify(hs.screen.all(), null, 2))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.screen/HSScreen.swift#L420" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.screen/HSScreen.swift:420</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('HSScreen');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

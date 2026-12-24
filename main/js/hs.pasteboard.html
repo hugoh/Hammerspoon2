@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.pasteboard - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.pasteboard</span>
+</nav>
+<div class="page-header">
+    <h1>hs.pasteboard</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Module for interacting with the macOS pasteboard (clipboard)</p>
+<p>The macOS pasteboard is &quot;rich&quot; — a single clipboard operation can carry multiple representations
+of the same content for different applications to consume. For example, text copied from a web
+browser may carry plain text, HTML, and RTF representations simultaneously.</p>
+<h2>Basic Usage</h2>
+<pre><code class="language-js">// Read and write plain text
+const text = hs.pasteboard.readString()
+hs.pasteboard.writeString(&quot;Hello from Hammerspoon!&quot;)
+
+// Check what types are currently on the pasteboard
+const available = hs.pasteboard.types()
+
+// Write multiple representations at once
+hs.pasteboard.writeObjects({
+    &quot;public.utf8-plain-text&quot;: &quot;Hello&quot;,
+    &quot;public.html&quot;: &quot;&lt;b&gt;Hello&lt;/b&gt;&quot;
+})
+
+// Watch for pasteboard changes
+const handler = (changeCount) =&gt; {
+    console.log(&quot;Pasteboard changed, count:&quot;, changeCount)
+    console.log(&quot;New text:&quot;, hs.pasteboard.readString())
+}
+hs.pasteboard.on(&quot;change&quot;, handler)
+// Later: hs.pasteboard.off(&quot;change&quot;, handler)
+</code></pre>
+<h2>Pasteboard Conventions (nspasteboard.org)</h2>
+<p>macOS has no built-in notification API for transient or confidential clipboard content, so a
+community convention has emerged (see <a href="https://nspasteboard.org">nspasteboard.org</a>) around four
+<code>org.nspasteboard.*</code> UTI marker types. These markers carry no payload — their mere presence on
+the pasteboard signals intent to other applications.</p>
+<h3>Standard marker UTIs</h3>
+<table>
+<thead>
+<tr>
+<th>UTI</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>org.nspasteboard.TransientType</code></td>
+<td>Content is temporary; it will be removed or overwritten shortly. Clipboard historians should <strong>not</strong> record this change.</td>
+</tr>
+<tr>
+<td><code>org.nspasteboard.ConcealedType</code></td>
+<td>Content is sensitive (e.g. a password). Historians should obfuscate it if displayed and ideally encrypt it if stored.</td>
+</tr>
+<tr>
+<td><code>org.nspasteboard.AutoGeneratedType</code></td>
+<td>Content was placed by an application without any user Copy action. Historians should generally skip recording it.</td>
+</tr>
+<tr>
+<td><code>org.nspasteboard.source</code></td>
+<td>The bundle identifier of the application that placed the content. Use an empty string when the source is unknown.</td>
+</tr>
+</tbody></table>
+<h3>Legacy proprietary markers</h3>
+<p>Several apps defined their own markers before the <code>org.nspasteboard.*</code> standard existed.
+Clipboard historians should also honour these for compatibility:</p>
+<table>
+<thead>
+<tr>
+<th>UTI</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>de.petermaurer.TransientPasteboardType</code></td>
+<td>TextExpander, Butler</td>
+</tr>
+<tr>
+<td><code>com.typeit4me.clipping</code></td>
+<td>TypeIt4Me</td>
+</tr>
+<tr>
+<td><code>Pasteboard generator type</code></td>
+<td>Typinator</td>
+</tr>
+<tr>
+<td><code>com.agilebits.onepassword</code></td>
+<td>1Password (confidential)</td>
+</tr>
+<tr>
+<td><code>com.apple.is-remote-clipboard</code></td>
+<td>macOS (remote content)</td>
+</tr>
+</tbody></table>
+<h3>For scripts that write to the pasteboard</h3>
+<p>If your script temporarily commandeers the pasteboard (e.g. to trigger a paste), add
+<code>org.nspasteboard.TransientType</code> so clipboard historians skip the entry:</p>
+<pre><code class="language-js">hs.pasteboard.writeObjects({
+    &quot;public.utf8-plain-text&quot;: &quot;temporary value&quot;,
+    &quot;org.nspasteboard.TransientType&quot;: &quot;&quot;
+})
+</code></pre>
+<p>For sensitive content such as a generated password, use <code>org.nspasteboard.ConcealedType</code>:</p>
+<pre><code class="language-js">hs.pasteboard.writeObjects({
+    &quot;public.utf8-plain-text&quot;: &quot;s3cr3t!&quot;,
+    &quot;org.nspasteboard.ConcealedType&quot;: &quot;&quot;
+})
+</code></pre>
+<h3>For scripts that monitor the pasteboard</h3>
+<p>If you are building a clipboard history tool with <code>on</code>, skip or obfuscate entries that
+carry any of the marker UTIs listed above:</p>
+<pre><code class="language-js">const SKIP_TYPES = [
+    &quot;org.nspasteboard.TransientType&quot;,
+    &quot;org.nspasteboard.AutoGeneratedType&quot;,
+    &quot;de.petermaurer.TransientPasteboardType&quot;,
+    &quot;com.typeit4me.clipping&quot;,
+    &quot;Pasteboard generator type&quot;,
+]
+const CONCEAL_TYPES = [
+    &quot;org.nspasteboard.ConcealedType&quot;,
+    &quot;com.agilebits.onepassword&quot;,
+]
+
+hs.pasteboard.on(&quot;change&quot;, (changeCount) =&gt; {
+    const types = hs.pasteboard.types()
+    if (SKIP_TYPES.some(t =&gt; types.includes(t))) return        // ignore transient
+    const conceal = CONCEAL_TYPES.some(t =&gt; types.includes(t)) // handle sensitively
+    // … record or display the pasteboard contents …
+})
+</code></pre>
+</div>
+
+
+
+<h2 class="section-heading">Event Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">The events this module's watchers emit, and when. In TypeScript, each type is a union of its event names that you can use as a type of your own:</p>
+<div class="property object-type" id="HSPasteboardEvent">
+    <h3><a href="#HSPasteboardEvent">HSPasteboardEvent</a></h3>
+    <div class="description"><p>An event name for <code>hs.pasteboard.on()</code>, <code>hs.pasteboard.off()</code> and <code>hs.pasteboard.once()</code></p>
+</div>
+    <table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"change"</code></td>
+            <td class="param-desc">The pasteboard&#39;s contents changed</td>
+        </tr>
+    </tbody>
+</table>
+
+    <div class="source-link">
+        <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L436" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:436</a>
+    </div>
+</div>
+
+<h2 class="section-heading">Properties</h2>
+    <div class="property" id="changeCount">
+        <h3><a href="#changeCount">hs.pasteboard.changeCount</a></h3>
+        <div class="prop-type">number</div>
+        <div class="description"><p>The pasteboard change count. Increments each time any application writes to the pasteboard.
+Comparing a saved value to the current value is the standard way to detect external changes.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L387" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:387</a>
+        </div>
+    </div>
+    <div class="property" id="watcherInterval">
+        <h3><a href="#watcherInterval">hs.pasteboard.watcherInterval</a></h3>
+        <div class="prop-type">number</div>
+        <div class="description"><p>The polling interval for the pasteboard watcher, in seconds. Defaults to 0.5.
+Changes take effect the next time a watcher is started (i.e. after removing and re-adding).</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L406" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:406</a>
+        </div>
+    </div>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="readString">
+        <h3><a href="#readString">hs.pasteboard.readString() -> string</a></h3>
+
+        <div class="description"><p>Read plain text from the pasteboard</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readString() -> string</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">The plain text string, or null if not available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const text = hs.pasteboard.readString()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L130" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:130</a>
+        </div>
+    </div>
+    <div class="method" id="readHTML">
+        <h3><a href="#readHTML">hs.pasteboard.readHTML() -> string</a></h3>
+
+        <div class="description"><p>Read HTML from the pasteboard</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readHTML() -> string</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">The HTML string, or null if not available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const html = hs.pasteboard.readHTML()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L138" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:138</a>
+        </div>
+    </div>
+    <div class="method" id="readRTF">
+        <h3><a href="#readRTF">hs.pasteboard.readRTF() -> string</a></h3>
+
+        <div class="description"><p>Read RTF from the pasteboard</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readRTF() -> string</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">The RTF string, or null if not available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const rtf = hs.pasteboard.readRTF()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L146" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:146</a>
+        </div>
+    </div>
+    <div class="method" id="readURL">
+        <h3><a href="#readURL">hs.pasteboard.readURL() -> string</a></h3>
+
+        <div class="description"><p>Read a URL from the pasteboard</p>
+<p>If several URLs are on the pasteboard, this returns the first; use <code>readURLs()</code> for all of them.
+As with <code>readURLs()</code>, file-reference URLs (<code>file:///.file/id=...</code>) are resolved to file-path
+URLs (<code>file:///...</code>) when possible.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readURL() -> string</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">The URL as a string, or null if not available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const url = hs.pasteboard.readURL()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L158" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:158</a>
+        </div>
+    </div>
+    <div class="method" id="readURLs">
+        <h3><a href="#readURLs">hs.pasteboard.readURLs() -> string[]</a></h3>
+
+        <div class="description"><p>Read all URLs from the pasteboard (for example, multiple files copied in Finder).</p>
+<p>File-reference URLs (<code>file:///.file/id=...</code>) are resolved to standard file-path URLs
+(<code>file:///...</code>) when possible.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readURLs() -> string[]</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string[]</div>
+        <div class="return-desc">An array of URL strings, or an empty array if no URLs are available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const urls = hs.pasteboard.readURLs()
+console.log(&quot;Copied &quot; + urls.length + &quot; URLs&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L170" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:170</a>
+        </div>
+    </div>
+    <div class="method" id="readImage">
+        <h3><a href="#readImage">hs.pasteboard.readImage() -> HSImage</a></h3>
+
+        <div class="description"><p>Read an image from the pasteboard</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readImage() -> HSImage</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSImage.html">HSImage</a></div>
+        <div class="return-desc">An HSImage, or null if not available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const img = hs.pasteboard.readImage()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L178" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:178</a>
+        </div>
+    </div>
+    <div class="method" id="readData">
+        <h3><a href="#readData">hs.pasteboard.readData(uti) -> string</a></h3>
+
+        <div class="description"><p>Read raw data for a specific UTI type, returned as a base64-encoded string.
+Use this for types not covered by the convenience read methods.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readData(uti) -> string</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">uti</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A UTI type string (e.g. &quot;com.adobe.pdf&quot;)</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string</div>
+        <div class="return-desc">A base64-encoded string, or null if the type is not available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const b64 = hs.pasteboard.readData(&quot;com.adobe.pdf&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L188" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:188</a>
+        </div>
+    </div>
+    <div class="method" id="readBytes">
+        <h3><a href="#readBytes">hs.pasteboard.readBytes(uti) -> Uint8Array | null</a></h3>
+
+        <div class="description"><p>Read raw bytes for a specific UTI type as a <code>Uint8Array</code>.</p>
+<p>This is the binary counterpart to <code>readData()</code>, avoiding base64 encoding overhead when
+working with images, PDFs, or SQLite BLOBs.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readBytes(uti) -> Uint8Array | null</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">uti</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A UTI type string (e.g. <code>&quot;public.png&quot;</code>, <code>&quot;com.adobe.pdf&quot;</code>)</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Uint8Array | null</div>
+        <div class="return-desc">The raw bytes for the UTI, or null if the type is not available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const pngBytes = hs.pasteboard.readBytes(&quot;public.png&quot;)
+if (pngBytes) console.log(&quot;Read &quot; + pngBytes.length + &quot; bytes&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L201" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:201</a>
+        </div>
+    </div>
+    <div class="method" id="readItems">
+        <h3><a href="#readItems">hs.pasteboard.readItems(options) -> Array&lt;Record&lt;string, Uint8Array&gt;&gt;</a></h3>
+
+        <div class="description"><p>Read all items currently on the pasteboard with their UTI representations as <code>Uint8Array</code>s.</p>
+<p>Unlike the single-value readers, this preserves per-item boundaries (for example, multiple
+files copied in Finder appear as separate objects in the returned array, each carrying its
+own <code>&quot;public.file-url&quot;</code> payload).</p>
+<p>Reading every representation can be slow and use a lot of memory: apps often provide some
+formats only on request, so reading them makes the app that copied the data produce each one.
+Pass <code>options.types</code> to read only the UTIs you need, skipping large or unwanted
+representations (such as <code>&quot;com.apple.webarchive&quot;</code> or dynamic <code>&quot;dyn.*&quot;</code> types).</p>
+<p>Items with none of the requested types are left out of the returned array. If <code>options</code> is an
+array, or <code>options.types</code> isn&#39;t an array of strings, nothing is read and a warning is logged to
+the Console; unknown options are ignored with a warning.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.readItems(options) -> Array&lt;Record&lt;string, Uint8Array&gt;&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">Which representations to read</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">types</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">The UTIs to read. When omitted, every UTI on every item is read.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Array&lt;Record&lt;string, Uint8Array&gt;&gt;</div>
+        <div class="return-desc">Array of item objects mapping UTI strings to raw bytes</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">// Skip webarchives and dynamic types by filtering types() first
+const wanted = hs.pasteboard.types().filter(t =&gt; t !== &quot;com.apple.webarchive&quot; &amp;&amp; !t.startsWith(&quot;dyn.&quot;))
+const items = hs.pasteboard.readItems({ types: wanted })
+
+// Read everything on the pasteboard
+const allItems = hs.pasteboard.readItems()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L229" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:229</a>
+        </div>
+    </div>
+    <div class="method" id="writeString">
+        <h3><a href="#writeString">hs.pasteboard.writeString(str) -> boolean</a></h3>
+
+        <div class="description"><p>Write plain text to the pasteboard, replacing all current contents</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeString(str) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">str</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The text string to write</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.pasteboard.writeString(&quot;Hello, world!&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L240" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:240</a>
+        </div>
+    </div>
+    <div class="method" id="writeHTML">
+        <h3><a href="#writeHTML">hs.pasteboard.writeHTML(html) -> boolean</a></h3>
+
+        <div class="description"><p>Write HTML to the pasteboard, replacing all current contents</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeHTML(html) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">html</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The HTML string to write</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.pasteboard.writeHTML(&quot;&lt;b&gt;Hello&lt;/b&gt;&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L249" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:249</a>
+        </div>
+    </div>
+    <div class="method" id="writeRTF">
+        <h3><a href="#writeRTF">hs.pasteboard.writeRTF(rtf) -> boolean</a></h3>
+
+        <div class="description"><p>Write RTF to the pasteboard, replacing all current contents</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeRTF(rtf) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">rtf</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The RTF string to write</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.pasteboard.writeRTF(rtfString)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L258" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:258</a>
+        </div>
+    </div>
+    <div class="method" id="writeURL">
+        <h3><a href="#writeURL">hs.pasteboard.writeURL(url) -> boolean</a></h3>
+
+        <div class="description"><p>Write a URL to the pasteboard, replacing all current contents</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeURL(url) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">url</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The URL string to write</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.pasteboard.writeURL(&quot;https://www.example.com&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L267" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:267</a>
+        </div>
+    </div>
+    <div class="method" id="writeURLs">
+        <h3><a href="#writeURLs">hs.pasteboard.writeURLs(urls) -> boolean</a></h3>
+
+        <div class="description"><p>Write one or more URLs to the pasteboard atomically, replacing all current contents.</p>
+<p>Writing file URLs via <code>writeURLs()</code> uses AppKit&#39;s <code>NSURL</code> pasteboard representation so
+Finder and other apps receive proper file references and sandbox extensions when pasting
+multiple copied files.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeURLs(urls) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">urls</span></td>
+    <td class="param-type">string[]</td>
+    <td class="param-desc">Array of URL strings (each must have a scheme, e.g. <code>&quot;file:///...&quot;</code> or <code>&quot;https://...&quot;</code>)</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.pasteboard.writeURLs([&quot;file:///tmp/a.txt&quot;, &quot;file:///tmp/b.txt&quot;])</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L280" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:280</a>
+        </div>
+    </div>
+    <div class="method" id="writeImage">
+        <h3><a href="#writeImage">hs.pasteboard.writeImage(image) -> boolean</a></h3>
+
+        <div class="description"><p>Write an image to the pasteboard, replacing all current contents</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeImage(image) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">image</span></td>
+    <td class="param-type"><a href="HSImage.html">HSImage</a></td>
+    <td class="param-desc">An HSImage to write</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const img = hs.pasteboard.readImage()
+hs.pasteboard.writeImage(img)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L290" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:290</a>
+        </div>
+    </div>
+    <div class="method" id="writeData">
+        <h3><a href="#writeData">hs.pasteboard.writeData(base64, uti) -> boolean</a></h3>
+
+        <div class="description"><p>Write raw base64-encoded data for a specific UTI type, replacing all current contents.
+Use this for types not covered by the convenience write methods.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeData(base64, uti) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">base64</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">The data encoded as a base64 string</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">uti</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A UTI type string (e.g. &quot;com.adobe.pdf&quot;)</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.pasteboard.writeData(b64Encoded, &quot;com.adobe.pdf&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L302" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:302</a>
+        </div>
+    </div>
+    <div class="method" id="writeBytes">
+        <h3><a href="#writeBytes">hs.pasteboard.writeBytes(bytes, uti) -> boolean</a></h3>
+
+        <div class="description"><p>Write raw bytes for a specific UTI type, replacing all current contents.</p>
+<p>This is the binary counterpart to <code>writeData()</code>, accepting a <code>Uint8Array</code>, any other typed
+array, or an <code>ArrayBuffer</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeBytes(bytes, uti) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">bytes</span></td>
+    <td class="param-type">Uint8Array | ArrayBuffer</td>
+    <td class="param-desc">The raw bytes to write</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">uti</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A UTI type string (e.g. <code>&quot;public.png&quot;</code>, <code>&quot;com.adobe.pdf&quot;</code>)</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const bytes = hs.pasteboard.readBytes(&quot;public.png&quot;)
+if (bytes) hs.pasteboard.writeBytes(bytes, &quot;public.png&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L317" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:317</a>
+        </div>
+    </div>
+    <div class="method" id="writeObjects">
+        <h3><a href="#writeObjects">hs.pasteboard.writeObjects(representations) -> boolean</a></h3>
+
+        <div class="description"><p>Write multiple type representations for a single item to the pasteboard atomically, replacing
+all current contents.</p>
+<p>Keys must be UTI type strings; values may be strings or binary data (<code>Uint8Array</code>, typed
+array, or <code>ArrayBuffer</code>). This is how you provide both a plain-text fallback and richer or
+binary representations in a single clipboard operation. Values of any other type are skipped,
+with a warning in the Console.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeObjects(representations) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">representations</span></td>
+    <td class="param-type">Record&lt;string, string | Uint8Array | ArrayBuffer&gt;</td>
+    <td class="param-desc">A JavaScript object mapping UTI strings to strings or raw bytes</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.pasteboard.writeObjects({
+    &quot;public.utf8-plain-text&quot;: &quot;Hello&quot;,
+    &quot;public.html&quot;:            &quot;&lt;b&gt;Hello&lt;/b&gt;&quot;
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L336" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:336</a>
+        </div>
+    </div>
+    <div class="method" id="writeItems">
+        <h3><a href="#writeItems">hs.pasteboard.writeItems(items) -> boolean</a></h3>
+
+        <div class="description"><p>Write one or more pasteboard items atomically, replacing all current contents.</p>
+<p>Each element of <code>items</code> is an object mapping UTI type strings to either strings or binary
+data (<code>Uint8Array</code>, typed array, or <code>ArrayBuffer</code>), matching the shape returned by
+<code>readItems()</code>. Use this to restore multi-item clipboard contents (such as multiple copied
+files) or arbitrary multi-UTI binary payloads without losing fidelity.</p>
+<p>An item whose only key is <code>&quot;public.file-url&quot;</code> is written as a file URL, the same way
+<code>writeURLs()</code> writes it. Items with other representations as well are written as raw data.
+Either way, sandboxed apps that paste a <code>&quot;public.file-url&quot;</code> can open the file, so a Finder
+copy saved with <code>readItems()</code> can be restored with <code>writeItems()</code> and pasted as files.</p>
+<p>If any item isn&#39;t an object with at least one string or binary value, nothing is written.
+Within an item, values that aren&#39;t strings or binary data are skipped, with a warning in the Console.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.writeItems(items) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">items</span></td>
+    <td class="param-type">Array&lt;Record&lt;string, string | Uint8Array | ArrayBuffer&gt;&gt;</td>
+    <td class="param-desc">Array of item objects mapping UTI strings to strings or raw bytes</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the write succeeded</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const saved = hs.pasteboard.readItems()
+// ... later ...
+hs.pasteboard.writeItems(saved)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L360" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:360</a>
+        </div>
+    </div>
+    <div class="method" id="types">
+        <h3><a href="#types">hs.pasteboard.types() -> string[]</a></h3>
+
+        <div class="description"><p>Get all UTI type strings currently on the pasteboard, across all items</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.types() -> string[]</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">string[]</div>
+        <div class="return-desc">An array of UTI strings (e.g. [&quot;public.utf8-plain-text&quot;, &quot;public.html&quot;])</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const types = hs.pasteboard.types()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L370" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:370</a>
+        </div>
+    </div>
+    <div class="method" id="hasType">
+        <h3><a href="#hasType">hs.pasteboard.hasType(uti) -> boolean</a></h3>
+
+        <div class="description"><p>Check whether a specific UTI type is currently available on the pasteboard</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.hasType(uti) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">uti</span></td>
+    <td class="param-type">string</td>
+    <td class="param-desc">A UTI type string to check for</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the type is available</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">if (hs.pasteboard.hasType(&quot;public.html&quot;)) console.log(&quot;HTML available&quot;)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L379" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:379</a>
+        </div>
+    </div>
+    <div class="method" id="clear">
+        <h3><a href="#clear">hs.pasteboard.clear() -> None</a></h3>
+
+        <div class="description"><p>Clear all contents from the pasteboard</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.clear() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.pasteboard.clear()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/HSPasteboardModule.swift#L396" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/HSPasteboardModule.swift:396</a>
+        </div>
+    </div>
+    <div class="method" id="on">
+        <h3><a href="#on">hs.pasteboard.on(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Register a listener that fires whenever the pasteboard contents change.
+Because macOS provides no pasteboard change notification API, this is implemented by
+polling <code>changeCount</code> at the interval specified by <code>watcherInterval</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.on(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.pasteboard.html#HSPasteboardEvent">HSPasteboardEvent</a></td>
+    <td class="param-desc">The event to listen for (the only event this module emits)</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(changeCount: number) =&gt; void</td>
+    <td class="param-desc">Called with the new changeCount whenever the pasteboard changes</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"change"</code></td>
+            <td class="param-desc">The pasteboard&#39;s contents changed</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.pasteboard.on(&#39;change&#39;, count =&gt; console.log(&quot;Pasteboard changed:&quot;, count))
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/hs.pasteboard.js#L34" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/hs.pasteboard.js:34</a>
+        </div>
+    </div>
+    <div class="method" id="off">
+        <h3><a href="#off">hs.pasteboard.off(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Remove a previously registered pasteboard change listener.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.off(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.pasteboard.html#HSPasteboardEvent">HSPasteboardEvent</a></td>
+    <td class="param-desc">The event the listener was registered for</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(changeCount: number) =&gt; void</td>
+    <td class="param-desc">The function originally passed to <code>on</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"change"</code></td>
+            <td class="param-desc">The pasteboard&#39;s contents changed</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const onChange = count =&gt; console.log(count)
+hs.pasteboard.on(&#39;change&#39;, onChange)
+// later…
+hs.pasteboard.off(&#39;change&#39;, onChange)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/hs.pasteboard.js#L49" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/hs.pasteboard.js:49</a>
+        </div>
+    </div>
+    <div class="method" id="once">
+        <h3><a href="#once">hs.pasteboard.once(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Register a listener that fires at most once, the next time the pasteboard contents change.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.pasteboard.once(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.pasteboard.html#HSPasteboardEvent">HSPasteboardEvent</a></td>
+    <td class="param-desc">The event to listen for</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(changeCount: number) =&gt; void</td>
+    <td class="param-desc">Called once, then automatically removed</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"change"</code></td>
+            <td class="param-desc">The pasteboard&#39;s contents changed</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.pasteboard.once(&#39;change&#39;, count =&gt; console.log(&quot;First change:&quot;, count))
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.pasteboard/hs.pasteboard.js#L66" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.pasteboard/hs.pasteboard.js:66</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.pasteboard');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

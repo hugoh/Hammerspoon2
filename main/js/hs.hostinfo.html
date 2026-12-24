@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.hostinfo - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.hostinfo</span>
+</nav>
+<div class="page-header">
+    <h1>hs.hostinfo</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Information about this Mac&#39;s hardware and how busy it is (CPU and memory usage, load
+average, swap and memory pressure), how long since someone last used it, and whether it is
+in light or dark mode.</p>
+<p>Every reading is a single cheap system call, so to monitor something over time, read it from
+an <code>hs.timer</code>. The exception is CPU usage, which macOS only reports as running totals: a
+percentage needs two readings some time apart, so <code>cpuUsage()</code> and <code>cpuCoreUsage()</code> return
+Promises that resolve after the interval you choose.</p>
+<pre><code class="language-js">hs.timer.every(5, async () =&gt; {
+    const cpu = await hs.hostinfo.cpuUsage(1)
+    const mem = hs.hostinfo.memoryUsage()
+    console.log(`CPU ${cpu.active.toFixed(0)}%, app memory ${(mem.appMemory / 2 ** 30).toFixed(1)} GiB`)
+})
+</code></pre>
+</div>
+
+
+<h2 class="section-heading">Object Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">Plain JavaScript objects that this module's methods and properties take or return:</p>
+<div class="property object-type" id="HSCPUUsage">
+    <h3><a href="#HSCPUUsage">HSCPUUsage</a></h3>
+    <div class="description"><p>How a CPU&#39;s time was spent over a sampling interval, as percentages</p>
+</div>
+    <table class="params-table">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">user</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Time spent running user processes</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">system</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Time spent in the kernel</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">nice</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Time spent running low-priority (niced) user processes</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">idle</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Time spent idle</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">active</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Time spent doing anything (<code>user + system + nice</code>, or <code>100 - idle</code>)</td>
+</tr>
+
+        </tbody>
+    </table>
+</div>
+
+<h2 class="section-heading">Event Types</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 0.75rem;">The events this module's watchers emit, and when. In TypeScript, each type is a union of its event names that you can use as a type of your own:</p>
+<div class="property object-type" id="HSHostInfoEvent">
+    <h3><a href="#HSHostInfoEvent">HSHostInfoEvent</a></h3>
+    <div class="description"><p>An event name for <code>hs.hostinfo.on()</code>, <code>hs.hostinfo.off()</code> and <code>hs.hostinfo.once()</code></p>
+</div>
+    <table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"memoryPressure"</code></td>
+            <td class="param-desc">The system&#39;s memory pressure level changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"interfaceStyle"</code></td>
+            <td class="param-desc">macOS switched between its light and dark appearance</td>
+        </tr>
+    </tbody>
+</table>
+
+    <div class="source-link">
+        <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L185" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:185</a>
+    </div>
+</div>
+
+<h2 class="section-heading">Properties</h2>
+    <div class="property" id="cpuCount">
+        <h3><a href="#cpuCount">hs.hostinfo.cpuCount</a></h3>
+        <div class="prop-type">number</div>
+        <div class="description"><p>The number of logical CPU cores available on this Mac</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L41" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:41</a>
+        </div>
+    </div>
+    <div class="property" id="ramAmount">
+        <h3><a href="#ramAmount">hs.hostinfo.ramAmount</a></h3>
+        <div class="prop-type">number</div>
+        <div class="description"><p>The amount of physical RAM installed on this Mac, in whole gigabytes. <code>memoryUsage().total</code>
+gives the exact amount in bytes.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L49" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:49</a>
+        </div>
+    </div>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="cpuUsage">
+        <h3><a href="#cpuUsage">hs.hostinfo.cpuUsage(seconds) -> Promise&lt;HSCPUUsage&gt;</a></h3>
+
+        <div class="description"><p>Measures how busy the CPU is, across all of its cores, over an interval.</p>
+<p>macOS only reports how much CPU time has been spent since the Mac started, so this takes
+one reading now and another after <code>seconds</code>, and reports how the time in between was
+spent. Nothing blocks while it waits. Shorter intervals react faster but are noisier.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.cpuUsage(seconds) -> Promise&lt;HSCPUUsage&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">seconds</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How long to measure for, in seconds, up to an hour (3600). Defaults to 1.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;<a href="hs.hostinfo.html#HSCPUUsage">HSCPUUsage</a>&gt;</div>
+        <div class="return-desc">A Promise that resolves with the CPU usage over the interval, or rejects with an <code>EINVALIDARG</code> error if <code>seconds</code> isn&#39;t a positive number no larger than 3600</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const cpu = await hs.hostinfo.cpuUsage(0.5)
+console.log(`CPU is ${cpu.active.toFixed(0)}% busy`)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L63" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:63</a>
+        </div>
+    </div>
+    <div class="method" id="cpuCoreUsage">
+        <h3><a href="#cpuCoreUsage">hs.hostinfo.cpuCoreUsage(seconds) -> Promise&lt;HSCPUUsage[]&gt;</a></h3>
+
+        <div class="description"><p>Measures how busy each CPU core is over an interval. See <code>cpuUsage()</code> for how the
+measurement works.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.cpuCoreUsage(seconds) -> Promise&lt;HSCPUUsage[]&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">seconds</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How long to measure for, in seconds, up to an hour (3600). Defaults to 1.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;<a href="hs.hostinfo.html#HSCPUUsage">HSCPUUsage</a>[]&gt;</div>
+        <div class="return-desc">A Promise that resolves with one entry per core, in the order macOS numbers them, or rejects with an <code>EINVALIDARG</code> error if <code>seconds</code> isn&#39;t a positive number no larger than 3600</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const cores = await hs.hostinfo.cpuCoreUsage()
+cores.forEach((core, i) =&gt; console.log(`Core ${i}: ${core.active.toFixed(0)}%`))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L74" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:74</a>
+        </div>
+    </div>
+    <div class="method" id="memoryUsage">
+        <h3><a href="#memoryUsage">hs.hostinfo.memoryUsage() -> object | null</a></h3>
+
+        <div class="description"><p>How physical memory is being used right now, in bytes.</p>
+<p>The fields match the kernel&#39;s accounting (what <code>vm_stat</code> prints, converted from pages to
+bytes). Little memory is ever &quot;free&quot; on macOS, since the system keeps recently used files
+in memory until something else needs it, so <code>appMemory</code> is usually the most useful figure.
+Activity Monitor&#39;s &quot;Memory Used&quot; is <code>appMemory + wired + compressed</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.memoryUsage() -> object | null</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object | null</div>
+        <div class="return-desc">How memory is being used, or <code>null</code> if macOS wouldn&#39;t say</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">total</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The physical memory installed</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">free</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory not being used for anything</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">active</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory in use that has been used recently</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">inactive</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory in use that hasn&#39;t been used recently, and can be reclaimed</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">speculative</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory holding data read ahead of time, in case it&#39;s needed</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">wired</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory the kernel has locked in place, which can&#39;t be compressed or swapped out</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">purgeable</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory apps have marked as safe for the system to discard</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">compressed</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory used to hold compressed data (Activity Monitor&#39;s &quot;Compressed&quot;)</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">appMemory</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory used by apps and processes (Activity Monitor&#39;s &quot;App Memory&quot;)</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">cachedFiles</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">Memory holding file contents that can be dropped if needed (Activity Monitor&#39;s &quot;Cached Files&quot;)</td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const mem = hs.hostinfo.memoryUsage()
+const used = mem.appMemory + mem.wired + mem.compressed
+console.log(`${(used / mem.total * 100).toFixed(0)}% of memory used`)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L99" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:99</a>
+        </div>
+    </div>
+    <div class="method" id="swapUsage">
+        <h3><a href="#swapUsage">hs.hostinfo.swapUsage() -> object | null</a></h3>
+
+        <div class="description"><p>How much swap space is in use, in bytes. macOS grows and shrinks the swap space as it
+needs to, so <code>total</code> changes over time and is 0 when nothing is swapped out.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.swapUsage() -> object | null</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object | null</div>
+        <div class="return-desc">Swap usage, or <code>null</code> if macOS wouldn&#39;t say</div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">total</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">The size of the swap space</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">used</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How much of it is in use</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">available</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How much of it is not in use</td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const swap = hs.hostinfo.swapUsage()
+console.log(`${(swap.used / 2 ** 20).toFixed(0)} MiB of swap in use`)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L112" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:112</a>
+        </div>
+    </div>
+    <div class="method" id="loadAverage">
+        <h3><a href="#loadAverage">hs.hostinfo.loadAverage() -> number[] | null</a></h3>
+
+        <div class="description"><p>The system load average: the average number of processes running or waiting to run, over
+the last 1, 5 and 15 minutes.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.loadAverage() -> number[] | null</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">number[] | null</div>
+        <div class="return-desc">The 1, 5 and 15 minute load averages, or <code>null</code> if macOS wouldn&#39;t say</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const [one, five, fifteen] = hs.hostinfo.loadAverage()
+console.log(`Load: ${one.toFixed(2)} ${five.toFixed(2)} ${fifteen.toFixed(2)}`)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L122" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:122</a>
+        </div>
+    </div>
+    <div class="method" id="idleTime">
+        <h3><a href="#idleTime">hs.hostinfo.idleTime() -> number | null</a></h3>
+
+        <div class="description"><p>How long it has been since the last keyboard, mouse, trackpad or other input, in seconds.</p>
+<p>This is the same measure macOS uses to decide when to dim the display or start the screen
+saver. Input that apps synthesize (including <code>hs.eventtap</code>&#39;s) counts as input too.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.idleTime() -> number | null</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">number | null</div>
+        <div class="return-desc">Seconds since the last input, with a fractional part, or <code>null</code> if macOS wouldn&#39;t say</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.timer.every(15, () =&gt; {
+    if (hs.hostinfo.idleTime() &gt; 300) {
+        console.log(&quot;Nobody has touched this Mac for five minutes&quot;)
+    }
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L137" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:137</a>
+        </div>
+    </div>
+    <div class="method" id="memoryPressure">
+        <h3><a href="#memoryPressure">hs.hostinfo.memoryPressure() -> &quot;normal&quot; | &quot;warning&quot; | &quot;critical&quot; | null</a></h3>
+
+        <div class="description"><p>How short of memory the system is right now, as macOS judges it. This is the same
+measure as the graph in Activity Monitor&#39;s Memory tab. To be told when it changes, use
+<code>on(&quot;memoryPressure&quot;, ...)</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.memoryPressure() -> &quot;normal&quot; | &quot;warning&quot; | &quot;critical&quot; | null</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">&quot;normal&quot; | &quot;warning&quot; | &quot;critical&quot; | null</div>
+        <div class="return-desc">The memory pressure level, or <code>null</code> if macOS wouldn&#39;t say</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">if (hs.hostinfo.memoryPressure() !== &quot;normal&quot;) {
+    console.log(&quot;The system is short of memory&quot;)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L149" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:149</a>
+        </div>
+    </div>
+    <div class="method" id="interfaceStyle">
+        <h3><a href="#interfaceStyle">hs.hostinfo.interfaceStyle() -> &quot;light&quot; | &quot;dark&quot;</a></h3>
+
+        <div class="description"><p>Whether macOS is using its light or dark appearance right now. When the appearance is set
+to Auto, this is the one currently in use. To be told when it changes, use
+<code>on(&quot;interfaceStyle&quot;, ...)</code>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.interfaceStyle() -> &quot;light&quot; | &quot;dark&quot;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">&quot;light&quot; | &quot;dark&quot;</div>
+        <div class="return-desc">The current interface style</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">if (hs.hostinfo.interfaceStyle() === &quot;dark&quot;) {
+    console.log(&quot;Dark mode is on&quot;)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/HSHostInfoModule.swift#L161" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/HSHostInfoModule.swift:161</a>
+        </div>
+    </div>
+    <div class="method" id="on">
+        <h3><a href="#on">hs.hostinfo.on(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Register a listener for host events.</p>
+<ul>
+<li><code>&quot;memoryPressure&quot;</code> fires when the system&#39;s memory pressure level changes (see <code>memoryPressure()</code>). The listener gets the new level.</li>
+<li><code>&quot;interfaceStyle&quot;</code> fires when macOS switches between its light and dark appearance (see <code>interfaceStyle()</code>), including automatic switches when the appearance is set to Auto. The listener gets the new style.</li>
+</ul>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.on(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.hostinfo.html#HSHostInfoEvent">HSHostInfoEvent</a></td>
+    <td class="param-desc">The event to listen for</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(value: &quot;normal&quot; | &quot;warning&quot; | &quot;critical&quot; | &quot;light&quot; | &quot;dark&quot;) =&gt; void</td>
+    <td class="param-desc">Called with the new memory pressure level or interface style</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"memoryPressure"</code></td>
+            <td class="param-desc">The system&#39;s memory pressure level changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"interfaceStyle"</code></td>
+            <td class="param-desc">macOS switched between its light and dark appearance</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.hostinfo.on(&#39;memoryPressure&#39;, (level) =&gt; console.log(&quot;Memory pressure is now &quot; + level))
+    hs.hostinfo.on(&#39;interfaceStyle&#39;, (style) =&gt; console.log(&quot;Switched to &quot; + style + &quot; mode&quot;))
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/hs.hostinfo.js#L36" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/hs.hostinfo.js:36</a>
+        </div>
+    </div>
+    <div class="method" id="off">
+        <h3><a href="#off">hs.hostinfo.off(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Remove a previously registered host event listener.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.off(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.hostinfo.html#HSHostInfoEvent">HSHostInfoEvent</a></td>
+    <td class="param-desc">The event the listener was registered for</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(value: &quot;normal&quot; | &quot;warning&quot; | &quot;critical&quot; | &quot;light&quot; | &quot;dark&quot;) =&gt; void</td>
+    <td class="param-desc">The function originally passed to <code>on</code></td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"memoryPressure"</code></td>
+            <td class="param-desc">The system&#39;s memory pressure level changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"interfaceStyle"</code></td>
+            <td class="param-desc">macOS switched between its light and dark appearance</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const onPressure = (level) =&gt; console.log(&quot;Memory pressure: &quot; + level)
+hs.hostinfo.on(&#39;memoryPressure&#39;, onPressure)
+// later…
+hs.hostinfo.off(&#39;memoryPressure&#39;, onPressure)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/hs.hostinfo.js#L51" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/hs.hostinfo.js:51</a>
+        </div>
+    </div>
+    <div class="method" id="once">
+        <h3><a href="#once">hs.hostinfo.once(event, listener) -> None</a></h3>
+
+        <div class="description"><p>Register a listener that fires at most once, the next time a host event happens. See <code>on()</code> for the events.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.hostinfo.once(event, listener) -> None</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">event</span></td>
+    <td class="param-type"><a href="hs.hostinfo.html#HSHostInfoEvent">HSHostInfoEvent</a></td>
+    <td class="param-desc">The event to listen for</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">listener</span></td>
+    <td class="param-type">(value: &quot;normal&quot; | &quot;warning&quot; | &quot;critical&quot; | &quot;light&quot; | &quot;dark&quot;) =&gt; void</td>
+    <td class="param-desc">Called once, then automatically removed</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        <div class="card-section-label">Event Names</div>
+<table class="params-table events-table">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="param-row">
+            <td class="param-name"><code>"memoryPressure"</code></td>
+            <td class="param-desc">The system&#39;s memory pressure level changed</td>
+        </tr>
+        <tr class="param-row">
+            <td class="param-name"><code>"interfaceStyle"</code></td>
+            <td class="param-desc">macOS switched between its light and dark appearance</td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+        <div class="card-section-label">Throws</div>
+        <div class="return-desc">Throws an Error on failure; wrap calls in try/catch to handle it.</div>
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">try {
+    hs.hostinfo.once(&#39;memoryPressure&#39;, (level) =&gt; console.log(&quot;Memory pressure changed to &quot; + level))
+} catch (err) {
+    console.error(err.message)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.hostinfo/hs.hostinfo.js#L68" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.hostinfo/hs.hostinfo.js:68</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.hostinfo');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

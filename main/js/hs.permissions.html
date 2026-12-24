@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hs.permissions - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">hs.permissions</span>
+</nav>
+<div class="page-header">
+    <h1>hs.permissions</h1>
+    <span class="page-badge">Module</span>
+</div>
+
+<div class="module-description"><p>Module for checking and requesting system permissions</p>
+</div>
+
+
+
+
+<h2 class="section-heading">Properties</h2>
+<p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 1.5rem;">This module has no properties.</p>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="checkAccessibility">
+        <h3><a href="#checkAccessibility">hs.permissions.checkAccessibility() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has Accessibility permission</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkAccessibility() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkAccessibility())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L22" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:22</a>
+        </div>
+    </div>
+    <div class="method" id="requestAccessibility">
+        <h3><a href="#requestAccessibility">hs.permissions.requestAccessibility() -> None</a></h3>
+
+        <div class="description"><p>Request Accessibility permission (shows system dialog if not granted)</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestAccessibility() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestAccessibility()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L29" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:29</a>
+        </div>
+    </div>
+    <div class="method" id="checkEventPosting">
+        <h3><a href="#checkEventPosting">hs.permissions.checkEventPosting() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app may post synthetic keyboard and mouse events, which <code>hs.eventtap</code> needs to send keystrokes and clicks.</p>
+<p>macOS keeps this separate from Accessibility, so <code>checkAccessibility()</code> can return true while posted events are
+silently dropped. System Settings lists it with Accessibility (System &amp; App Protection Override on macOS 27.3
+and later). macOS may not update the result until Hammerspoon 2 is restarted.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkEventPosting() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">if (!hs.permissions.checkEventPosting()) {
+    console.log(&quot;hs.eventtap can&#39;t send keystrokes yet&quot;)
+}</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L43" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:43</a>
+        </div>
+    </div>
+    <div class="method" id="requestEventPosting">
+        <h3><a href="#requestEventPosting">hs.permissions.requestEventPosting() -> None</a></h3>
+
+        <div class="description"><p>Request permission to post synthetic keyboard and mouse events (shows the system dialog if not granted).</p>
+<p>Once the permission is granted, restart Hammerspoon 2 so macOS applies it.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestEventPosting() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestEventPosting()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L52" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:52</a>
+        </div>
+    </div>
+    <div class="method" id="checkScreenRecording">
+        <h3><a href="#checkScreenRecording">hs.permissions.checkScreenRecording() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has Screen Recording permission</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkScreenRecording() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkScreenRecording())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L60" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:60</a>
+        </div>
+    </div>
+    <div class="method" id="requestScreenRecording">
+        <h3><a href="#requestScreenRecording">hs.permissions.requestScreenRecording() -> None</a></h3>
+
+        <div class="description"><p>Request Screen Recording permission</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestScreenRecording() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+        <div class="card-section-label">Notes</div>
+        <div class="note">This will trigger a screen capture which prompts the system dialog</div>
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestScreenRecording()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L68" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:68</a>
+        </div>
+    </div>
+    <div class="method" id="checkCamera">
+        <h3><a href="#checkCamera">hs.permissions.checkCamera() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has Camera permission</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkCamera() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkCamera())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L76" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:76</a>
+        </div>
+    </div>
+    <div class="method" id="requestCamera">
+        <h3><a href="#requestCamera">hs.permissions.requestCamera() -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Request Camera permission (shows system dialog if not granted)</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestCamera() -> Promise&lt;boolean&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves to true if granted, false if denied</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestCamera().then(granted =&gt; console.log(granted))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L84" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:84</a>
+        </div>
+    </div>
+    <div class="method" id="checkMicrophone">
+        <h3><a href="#checkMicrophone">hs.permissions.checkMicrophone() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has Microphone permission</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkMicrophone() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkMicrophone())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L92" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:92</a>
+        </div>
+    </div>
+    <div class="method" id="requestMicrophone">
+        <h3><a href="#requestMicrophone">hs.permissions.requestMicrophone() -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Request Microphone permission (shows system dialog if not granted)</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestMicrophone() -> Promise&lt;boolean&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves to true if granted, false if denied</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestMicrophone().then(granted =&gt; console.log(granted))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L100" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:100</a>
+        </div>
+    </div>
+    <div class="method" id="checkNotifications">
+        <h3><a href="#checkNotifications">hs.permissions.checkNotifications() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has permission to display notifications.</p>
+<p>The result is cached from the last request or check; the cache is refreshed asynchronously,
+so the very first call in a session may return <code>false</code> before the cached value is populated.
+Use <code>requestNotifications()</code> on first launch to ensure the result is accurate.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkNotifications() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if notification permission is granted</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkNotifications())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L112" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:112</a>
+        </div>
+    </div>
+    <div class="method" id="requestNotifications">
+        <h3><a href="#requestNotifications">hs.permissions.requestNotifications() -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Request notification permission (shows the system dialog if the user has not yet decided).</p>
+<p>It is safe to call this on every launch — the dialog only appears once; subsequent calls
+resolve immediately with the previously granted or denied state.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestNotifications() -> Promise&lt;boolean&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves to true if granted, false if denied</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestNotifications().then(granted =&gt; console.log(granted))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L123" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:123</a>
+        </div>
+    </div>
+    <div class="method" id="checkLocation">
+        <h3><a href="#checkLocation">hs.permissions.checkLocation() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has Location permission.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkLocation() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkLocation())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L131" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:131</a>
+        </div>
+    </div>
+    <div class="method" id="requestLocation">
+        <h3><a href="#requestLocation">hs.permissions.requestLocation() -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Request Location permission (shows the system dialog if the user has not yet decided).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestLocation() -> Promise&lt;boolean&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves to true if granted, false if denied</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestLocation().then(granted =&gt; {
+    if (granted) console.log(hs.location.get())
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L141" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:141</a>
+        </div>
+    </div>
+    <div class="method" id="checkInputMonitoring">
+        <h3><a href="#checkInputMonitoring">hs.permissions.checkInputMonitoring() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has Input Monitoring permission.</p>
+<p>Input Monitoring is required for <code>hs.keyboard</code> to query and control CapsLock state and LEDs on a
+per-keyboard basis.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkInputMonitoring() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkInputMonitoring())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L152" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:152</a>
+        </div>
+    </div>
+    <div class="method" id="requestInputMonitoring">
+        <h3><a href="#requestInputMonitoring">hs.permissions.requestInputMonitoring() -> None</a></h3>
+
+        <div class="description"><p>Request Input Monitoring permission (shows the system dialog if the user has not yet decided).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestInputMonitoring() -> None</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-desc" style="color: var(--text-muted);">None</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestInputMonitoring()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L159" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:159</a>
+        </div>
+    </div>
+    <div class="method" id="checkBluetooth">
+        <h3><a href="#checkBluetooth">hs.permissions.checkBluetooth() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has Bluetooth permission, which <code>hs.bluetooth</code> needs.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkBluetooth() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkBluetooth())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L167" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:167</a>
+        </div>
+    </div>
+    <div class="method" id="requestBluetooth">
+        <h3><a href="#requestBluetooth">hs.permissions.requestBluetooth() -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Request Bluetooth permission (shows the system dialog if the user has not yet decided)</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestBluetooth() -> Promise&lt;boolean&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves to true if granted, false if denied</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestBluetooth().then(granted =&gt; console.log(granted))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L175" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:175</a>
+        </div>
+    </div>
+    <div class="method" id="checkCalendars">
+        <h3><a href="#checkCalendars">hs.permissions.checkCalendars() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has full access to calendar events, which <code>hs.eventkit</code> needs.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkCalendars() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkCalendars())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L183" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:183</a>
+        </div>
+    </div>
+    <div class="method" id="requestCalendars">
+        <h3><a href="#requestCalendars">hs.permissions.requestCalendars() -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Request full access to calendar events (shows the system dialog if the user has not yet decided)</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestCalendars() -> Promise&lt;boolean&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves to true if granted, false if denied</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestCalendars().then(granted =&gt; {
+    if (granted) console.log(hs.eventkit.calendars().length + &quot; calendars&quot;)
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L193" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:193</a>
+        </div>
+    </div>
+    <div class="method" id="checkReminders">
+        <h3><a href="#checkReminders">hs.permissions.checkReminders() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app has full access to reminders, which <code>hs.eventkit</code>&#39;s reminder methods need.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkReminders() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkReminders())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L201" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:201</a>
+        </div>
+    </div>
+    <div class="method" id="requestReminders">
+        <h3><a href="#requestReminders">hs.permissions.requestReminders() -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Request full access to reminders (shows the system dialog if the user has not yet decided)</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestReminders() -> Promise&lt;boolean&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves to true if granted, false if denied</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestReminders().then(granted =&gt; {
+    if (granted) console.log(hs.eventkit.reminderLists().length + &quot; reminder lists&quot;)
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L211" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:211</a>
+        </div>
+    </div>
+    <div class="method" id="checkPersonalVoice">
+        <h3><a href="#checkPersonalVoice">hs.permissions.checkPersonalVoice() -> boolean</a></h3>
+
+        <div class="description"><p>Check if the app may speak with the Personal Voices the user has created, which <code>hs.speech</code> can then use.</p>
+<p>Personal Voice is an accessibility feature that creates a synthesized voice that sounds like the user. Voices are created in
+<strong>System Settings → Accessibility → Personal Voice</strong>.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.checkPersonalVoice() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if permission is granted, false otherwise (including on a Mac that doesn&#39;t support Personal Voice)</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(hs.permissions.checkPersonalVoice())</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L222" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:222</a>
+        </div>
+    </div>
+    <div class="method" id="requestPersonalVoice">
+        <h3><a href="#requestPersonalVoice">hs.permissions.requestPersonalVoice() -> Promise&lt;boolean&gt;</a></h3>
+
+        <div class="description"><p>Request permission to speak with the user&#39;s Personal Voices (shows the system dialog if the user has not yet decided).</p>
+<p>The dialog only appears if &quot;Allow applications to use your Personal Voice&quot; is turned on in
+<strong>System Settings → Accessibility → Personal Voice</strong>; otherwise the Promise resolves to false.
+Once granted, the user&#39;s Personal Voices are listed by <code>hs.speech.voices()</code>, with <code>isPersonalVoice</code> set.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">hs.permissions.requestPersonalVoice() -> Promise&lt;boolean&gt;</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;boolean&gt;</div>
+        <div class="return-desc">A Promise that resolves to true if granted, false if denied or unsupported</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.permissions.requestPersonalVoice().then(granted =&gt; {
+    const mine = hs.speech.voices().find(v =&gt; v.isPersonalVoice)
+    if (granted &amp;&amp; mine) hs.speech.speak(&quot;This is my voice&quot;, { voice: mine.identifier })
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.permissions/HSPermissionsModule.swift#L237" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.permissions/HSPermissionsModule.swift:237</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('hs.permissions');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>

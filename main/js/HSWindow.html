@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSWindow - Hammerspoon 2 API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.min.js"></script>
+</head>
+<body>
+    <!-- Top header bar -->
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="site-logo">Hammerspoon 2</a>
+            <span class="version-badge">API Docs</span>
+        </div>
+        <div class="header-center">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-8.998 0A4.499 4.499 0 0111.5 7zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06L10.68 11.74z"></path>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search properties and methods…" aria-label="Search">
+            <div id="search-results" class="search-results" hidden></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="layout-body">
+        <!-- Left sidebar -->
+        <nav class="sidebar-left" aria-label="Site navigation">
+            <div class="nav-section" id="guides-section">
+                <div class="nav-section-label">GUIDES</div>
+                <div id="guides-nav"></div>
+            </div>
+            <div class="nav-section" id="modules-section">
+                <div class="nav-section-label">MODULES</div>
+                <div id="modules-nav"></div>
+            </div>
+            <div class="nav-section" id="types-section">
+                <div class="nav-section-label">TYPES</div>
+                <div id="types-nav"></div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="content" id="main-content">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">API Reference</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">HSWindow</span>
+</nav>
+<div class="page-header">
+    <h1>HSWindow</h1>
+    <span class="page-badge">Type</span>
+</div>
+
+<div class="module-description"><p>Object representing a window. You should not instantiate these directly, but rather, use the methods in hs.window to create them for you.
+Note that this type uses private macOS APIs</p>
+</div>
+
+<h2 class="section-heading">Properties</h2>
+    <div class="property" id="title">
+        <h3><a href="#title">title</a></h3>
+        <div class="prop-type">string</div>
+        <div class="description"><p>The window&#39;s title</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L62" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:62</a>
+        </div>
+    </div>
+    <div class="property" id="application">
+        <h3><a href="#application">application</a></h3>
+        <div class="prop-type"><a href="HSApplication.html">HSApplication</a></div>
+        <div class="description"><p>The application that owns this window</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L70" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:70</a>
+        </div>
+    </div>
+    <div class="property" id="pid">
+        <h3><a href="#pid">pid</a></h3>
+        <div class="prop-type">number</div>
+        <div class="description"><p>The process ID of the application that owns this window</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L78" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:78</a>
+        </div>
+    </div>
+    <div class="property" id="id">
+        <h3><a href="#id">id</a></h3>
+        <div class="prop-type">number</div>
+        <div class="description"><p>The window&#39;s underlying ID.
+A value of 0 or -1 likely means no window ID could be determined.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L87" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:87</a>
+        </div>
+    </div>
+    <div class="property" id="isMinimized">
+        <h3><a href="#isMinimized">isMinimized</a></h3>
+        <div class="prop-type">boolean</div>
+        <div class="description"><p>Whether the window is minimized</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L97" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:97</a>
+        </div>
+    </div>
+    <div class="property" id="isVisible">
+        <h3><a href="#isVisible">isVisible</a></h3>
+        <div class="prop-type">boolean</div>
+        <div class="description"><p>Whether the window is visible (not minimized or hidden)</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L105" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:105</a>
+        </div>
+    </div>
+    <div class="property" id="isFocused">
+        <h3><a href="#isFocused">isFocused</a></h3>
+        <div class="prop-type">boolean</div>
+        <div class="description"><p>Whether the window is focused</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L113" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:113</a>
+        </div>
+    </div>
+    <div class="property" id="isFullscreen">
+        <h3><a href="#isFullscreen">isFullscreen</a></h3>
+        <div class="prop-type">boolean</div>
+        <div class="description"><p>Whether the window is fullscreen</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L121" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:121</a>
+        </div>
+    </div>
+    <div class="property" id="isStandard">
+        <h3><a href="#isStandard">isStandard</a></h3>
+        <div class="prop-type">boolean</div>
+        <div class="description"><p>Whether the window is an ordinary window (its subrole is <code>AXStandardWindow</code>), rather than
+e.g. a dialog or a floating panel.</p>
+<p>macOS reports minimized windows, and every window of a hidden application, as <code>AXDialog</code>
+(see <code>subrole</code>). While a window is minimized or hidden, this counts it as standard if it can
+be minimized, which dialogs can&#39;t. A standard window that can&#39;t be minimized either, such as
+TextEdit&#39;s Settings window, can&#39;t be told apart from a dialog while its application is hidden,
+so this is <code>false</code> for it until it&#39;s shown again. This reads macOS each time and doesn&#39;t
+remember what a window was while it was shown; <code>hs.windowfilter</code> does.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L137" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:137</a>
+        </div>
+    </div>
+    <div class="property" id="role">
+        <h3><a href="#role">role</a></h3>
+        <div class="prop-type">string</div>
+        <div class="description"><p>The window&#39;s accessibility role, usually <code>&quot;AXWindow&quot;</code>, or null if it can&#39;t be read. GNU
+Emacs&#39;s windows report <code>&quot;AXTextField&quot;</code>, but are given <code>&quot;AXWindow&quot;</code> here.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L146" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:146</a>
+        </div>
+    </div>
+    <div class="property" id="subrole">
+        <h3><a href="#subrole">subrole</a></h3>
+        <div class="prop-type">string</div>
+        <div class="description"><p>The window&#39;s accessibility subrole, which says what kind of window it is: e.g.
+<code>&quot;AXStandardWindow&quot;</code> for an ordinary window, <code>&quot;AXDialog&quot;</code>, <code>&quot;AXSystemDialog&quot;</code> or
+<code>&quot;AXFloatingWindow&quot;</code>. Null if the window has no subrole, or it can&#39;t be read.</p>
+<p>This is what macOS says right now, which for a minimized window, or any window of a hidden
+application, is always <code>&quot;AXDialog&quot;</code>. <code>isStandard</code> allows for that, and so do the rules of
+<code>hs.windowfilter</code>.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L160" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:160</a>
+        </div>
+    </div>
+    <div class="property" id="position">
+        <h3><a href="#position">position</a></h3>
+        <div class="prop-type"><a href="HSPoint.html">HSPoint</a></div>
+        <div class="description"><p>The window&#39;s position on screen, as an HSPoint</p>
+<p>While the window is animating to a new frame, this is the position it&#39;s animating to.
+Setting it ends the animation first.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L173" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:173</a>
+        </div>
+    </div>
+    <div class="property" id="size">
+        <h3><a href="#size">size</a></h3>
+        <div class="prop-type"><a href="HSSize.html">HSSize</a></div>
+        <div class="description"><p>The window&#39;s size, as an HSSize</p>
+<p>While the window is animating to a new frame, this is the size it&#39;s animating to.
+Setting it ends the animation first.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L184" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:184</a>
+        </div>
+    </div>
+    <div class="property" id="frame">
+        <h3><a href="#frame">frame</a></h3>
+        <div class="prop-type"><a href="HSRect.html">HSRect</a></div>
+        <div class="description"><p>The window&#39;s frame, as an HSRect</p>
+<p>Setting <code>frame</code>, <code>position</code> or <code>size</code> briefly turns off the owning application&#39;s
+<code>AXEnhancedUserInterface</code>, and restores it afterwards. Some applications (Chromium and Electron
+ones in particular) otherwise animate the change, or end up at the wrong size.</p>
+<p>Setting <code>frame</code> animates the window to its new frame over <code>hs.window.animationDuration</code>
+seconds (<code>0.2</code> unless you change it, <code>0</code> for no animation). Use <code>moveAndResize()</code> to give a
+duration for one change. While the window is animating, <code>frame</code> is the frame it&#39;s animating
+to, not wherever it has got to.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L202" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:202</a>
+        </div>
+    </div>
+    <div class="property" id="screen">
+        <h3><a href="#screen">screen</a></h3>
+        <div class="prop-type"><a href="HSScreen.html">HSScreen</a></div>
+        <div class="description"><p>The screen that contains the largest portion of this window.</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L235" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:235</a>
+        </div>
+    </div>
+    <div class="property" id="spaces">
+        <h3><a href="#spaces">spaces</a></h3>
+        <div class="prop-type"><a href="HSSpace.html">HSSpace</a>[]</div>
+        <div class="description"><p>The spaces this window is on. That&#39;s usually one, but windows set to appear on every
+space are on all of them. Empty if Spaces are unavailable (see
+<code>hs.screen.spacesAvailable()</code>).</p>
+</div>
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L271" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:271</a>
+        </div>
+    </div>
+
+<h2 class="section-heading">Methods</h2>
+    <div class="method" id="moveAndResize">
+        <h3>
+<a href="#moveAndResize">moveAndResize(frame, duration) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Move and resize the window, reporting whether it succeeded</p>
+<p>The same as setting <code>frame</code>, except that the result tells you whether the window accepted
+the change, and you can say how long to animate it for.</p>
+<p>An animated change carries on after this returns. Changing the window&#39;s frame again while it
+animates takes over from wherever it has got to, and setting its <code>position</code> or <code>size</code>,
+minimizing it or making it fullscreen moves it straight to the frame it was animating to first.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">moveAndResize(frame, duration) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">frame</span></td>
+    <td class="param-type"><a href="HSRect.html">HSRect</a></td>
+    <td class="param-desc">The window&#39;s new frame</td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">duration</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many seconds to animate the change over. Leave it out to use <code>hs.window.animationDuration</code>, or pass <code>0</code> to change the frame straight away</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the window was moved and resized (or, for an animated change, started moving), otherwise false</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.focusedWindow()
+if (!win.moveAndResize(new HSRect(0, 0, 1024, 768))) {
+    console.log(&quot;The window refused to move&quot;)
+}
+// Glide the window to the top-left corner over half a second
+win.moveAndResize(new HSRect(0, 0, 800, 600), 0.5)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L227" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:227</a>
+        </div>
+    </div>
+    <div class="method" id="moveToScreen">
+        <h3>
+<a href="#moveToScreen">moveToScreen(screen, options) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Move the window to another screen, keeping its place on the screen</p>
+<p>The window keeps its position relative to the usable area of the screen (<code>HSScreen.frame</code>),
+so a window filling the left half of one screen fills the left half of the other. Its size
+is scaled with the screen, unless <code>resize</code> is <code>false</code>, in which case it keeps its size and
+its centre keeps its relative position instead.</p>
+<p>The window moves from the screen holding most of it (<code>screen</code>). Moving it to that same
+screen leaves it where it is, unless <code>ensureInBounds</code> brings it on screen.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">moveToScreen(screen, options) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">screen</span></td>
+    <td class="param-type"><a href="HSScreen.html">HSScreen</a></td>
+    <td class="param-desc">The screen to move the window to</td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to move the window</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">resize</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>false</code> to keep the window&#39;s size, rather than scaling it with the screen. Defaults to <code>true</code></td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">ensureInBounds</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to shrink and move the window so that all of it is inside the screen&#39;s usable area. Defaults to <code>false</code></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">duration</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many seconds to animate the move over. Defaults to <code>hs.window.animationDuration</code>; <code>0</code> moves it straight away</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the window was moved (or, for an animated move, started moving), otherwise false</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">// Send the focused window to the next screen, keeping its size and all of it visible
+const win = hs.window.focusedWindow()
+win.moveToScreen(win.screen.next(), { resize: false, ensureInBounds: true })</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L259" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:259</a>
+        </div>
+    </div>
+    <div class="method" id="focus">
+        <h3>
+<a href="#focus">focus() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Focus this window</p>
+<p>The window becomes its application&#39;s main window, and the application is brought to the front
+with only this window raised. The application&#39;s other windows keep their place in the stacking order,
+including those on other displays.</p>
+<p>The application finishes coming to the front after this returns, and some applications then bring
+a different window forward, so this makes the window main again 0.3 seconds later. That is skipped
+if another of the application&#39;s windows has been chosen in the meantime, or if <code>focus()</code> is called again.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">focus() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the window was made main and its application was brought to the front. The window may not be the focused window yet; check <code>hs.window.focusedWindow()</code> after a short delay if it matters.</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const wins = hs.window.allWindows()
+wins[0].focus()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L291" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:291</a>
+        </div>
+    </div>
+    <div class="method" id="becomeMain">
+        <h3>
+<a href="#becomeMain">becomeMain() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Make this window its application&#39;s main window</p>
+<p>This does not activate the application. If the application is already frontmost, the window comes to the front.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">becomeMain() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if successful</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.allWindows()[0]
+win.becomeMain()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L302" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:302</a>
+        </div>
+    </div>
+    <div class="method" id="minimize">
+        <h3>
+<a href="#minimize">minimize() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Minimize this window</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">minimize() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if successful</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.focusedWindow()
+win.minimize()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L311" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:311</a>
+        </div>
+    </div>
+    <div class="method" id="unminimize">
+        <h3>
+<a href="#unminimize">unminimize() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Unminimize this window</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">unminimize() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if successful</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.allWindows()[0]
+win.unminimize()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L320" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:320</a>
+        </div>
+    </div>
+    <div class="method" id="raise">
+        <h3>
+<a href="#raise">raise() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Raise this window to the front</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">raise() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if successful</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.allWindows()[0]
+win.raise()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L329" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:329</a>
+        </div>
+    </div>
+    <div class="method" id="toggleFullscreen">
+        <h3>
+<a href="#toggleFullscreen">toggleFullscreen() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Toggle fullscreen mode</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">toggleFullscreen() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if successful</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.focusedWindow()
+win.toggleFullscreen()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L338" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:338</a>
+        </div>
+    </div>
+    <div class="method" id="close">
+        <h3>
+<a href="#close">close() -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Close this window</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">close() -> boolean</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if successful</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.focusedWindow()
+win.close()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L347" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:347</a>
+        </div>
+    </div>
+    <div class="method" id="centerOnScreen">
+        <h3>
+<a href="#centerOnScreen">centerOnScreen(screen, options) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Center the window in a screen&#39;s usable area</p>
+<p>The window keeps its size. By default it is centered on the screen holding most of it (<code>screen</code>).</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">centerOnScreen(screen, options) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">screen</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSScreen.html">HSScreen</a></td>
+    <td class="param-desc">The screen to center the window on. Defaults to the window&#39;s own screen</td>
+</tr>
+<tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to move the window</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">ensureInBounds</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to shrink the window to fit inside the screen&#39;s usable area, if it is bigger. Defaults to <code>false</code></td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">duration</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc">How many seconds to animate the move over. Defaults to <code>hs.window.animationDuration</code>; <code>0</code> moves it straight away</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc">true if the window was moved (or, for an animated move, started moving), otherwise false</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.focusedWindow()
+win.centerOnScreen()
+// Or on the next screen, fitting inside it, without animating
+win.centerOnScreen(win.screen.next(), { ensureInBounds: true, duration: 0 })</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L365" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:365</a>
+        </div>
+    </div>
+    <div class="method" id="windowsToEast">
+        <h3>
+<a href="#windowsToEast">windowsToEast(options) -> HSWindow[]</a>
+        </h3>
+
+        <div class="description"><p>The windows to the right of this one, nearest first</p>
+<p>Windows straight ahead are preferred to nearer windows off to the side.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">windowsToEast(options) -> HSWindow[]</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to choose the windows</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">windows</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSWindow.html">HSWindow</a>[]</td>
+    <td class="param-desc">The windows to choose from, e.g. those allowed by a window filter. Defaults to every window on screen. Windows that aren&#39;t on screen are always ignored</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frontmost</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to put windows that can be seen before windows hidden behind others</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">strict</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to only consider windows within 45° of the direction, rather than anywhere on that side of this window</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWindow.html">HSWindow</a>[]</div>
+        <div class="return-desc">The windows to the right of this one, nearest first</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const next = hs.window.focusedWindow()?.windowsToEast()[0]
+if (next) console.log(&quot;Next window east: &quot; + next.title)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L382" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:382</a>
+        </div>
+    </div>
+    <div class="method" id="focusWindowEast">
+        <h3>
+<a href="#focusWindowEast">focusWindowEast(options) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Focuses the nearest window to the right of this one</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">focusWindowEast(options) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to choose the windows</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">windows</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSWindow.html">HSWindow</a>[]</td>
+    <td class="param-desc">The windows to choose from, e.g. those allowed by a window filter. Defaults to every window on screen. Windows that aren&#39;t on screen are always ignored</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frontmost</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to put windows that can be seen before windows hidden behind others</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">strict</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to only consider windows within 45° of the direction, rather than anywhere on that side of this window</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> if a window was focused, <code>false</code> if there was none to focus</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.hotkey.bind([&quot;cmd&quot;, &quot;ctrl&quot;], &quot;right&quot;, () =&gt; {
+    hs.window.focusedWindow()?.focusWindowEast({ frontmost: true })
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L396" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:396</a>
+        </div>
+    </div>
+    <div class="method" id="windowsToWest">
+        <h3>
+<a href="#windowsToWest">windowsToWest(options) -> HSWindow[]</a>
+        </h3>
+
+        <div class="description"><p>The windows to the left of this one, nearest first</p>
+<p>Windows straight ahead are preferred to nearer windows off to the side.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">windowsToWest(options) -> HSWindow[]</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to choose the windows</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">windows</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSWindow.html">HSWindow</a>[]</td>
+    <td class="param-desc">The windows to choose from, e.g. those allowed by a window filter. Defaults to every window on screen. Windows that aren&#39;t on screen are always ignored</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frontmost</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to put windows that can be seen before windows hidden behind others</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">strict</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to only consider windows within 45° of the direction, rather than anywhere on that side of this window</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWindow.html">HSWindow</a>[]</div>
+        <div class="return-desc">The windows to the left of this one, nearest first</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const next = hs.window.focusedWindow()?.windowsToWest()[0]
+if (next) console.log(&quot;Next window west: &quot; + next.title)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L411" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:411</a>
+        </div>
+    </div>
+    <div class="method" id="focusWindowWest">
+        <h3>
+<a href="#focusWindowWest">focusWindowWest(options) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Focuses the nearest window to the left of this one</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">focusWindowWest(options) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to choose the windows</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">windows</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSWindow.html">HSWindow</a>[]</td>
+    <td class="param-desc">The windows to choose from, e.g. those allowed by a window filter. Defaults to every window on screen. Windows that aren&#39;t on screen are always ignored</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frontmost</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to put windows that can be seen before windows hidden behind others</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">strict</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to only consider windows within 45° of the direction, rather than anywhere on that side of this window</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> if a window was focused, <code>false</code> if there was none to focus</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.hotkey.bind([&quot;cmd&quot;, &quot;ctrl&quot;], &quot;left&quot;, () =&gt; {
+    hs.window.focusedWindow()?.focusWindowWest({ frontmost: true })
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L425" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:425</a>
+        </div>
+    </div>
+    <div class="method" id="windowsToNorth">
+        <h3>
+<a href="#windowsToNorth">windowsToNorth(options) -> HSWindow[]</a>
+        </h3>
+
+        <div class="description"><p>The windows above this one, nearest first</p>
+<p>Windows straight ahead are preferred to nearer windows off to the side.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">windowsToNorth(options) -> HSWindow[]</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to choose the windows</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">windows</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSWindow.html">HSWindow</a>[]</td>
+    <td class="param-desc">The windows to choose from, e.g. those allowed by a window filter. Defaults to every window on screen. Windows that aren&#39;t on screen are always ignored</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frontmost</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to put windows that can be seen before windows hidden behind others</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">strict</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to only consider windows within 45° of the direction, rather than anywhere on that side of this window</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWindow.html">HSWindow</a>[]</div>
+        <div class="return-desc">The windows above this one, nearest first</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const next = hs.window.focusedWindow()?.windowsToNorth()[0]
+if (next) console.log(&quot;Next window north: &quot; + next.title)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L440" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:440</a>
+        </div>
+    </div>
+    <div class="method" id="focusWindowNorth">
+        <h3>
+<a href="#focusWindowNorth">focusWindowNorth(options) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Focuses the nearest window above this one</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">focusWindowNorth(options) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to choose the windows</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">windows</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSWindow.html">HSWindow</a>[]</td>
+    <td class="param-desc">The windows to choose from, e.g. those allowed by a window filter. Defaults to every window on screen. Windows that aren&#39;t on screen are always ignored</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frontmost</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to put windows that can be seen before windows hidden behind others</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">strict</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to only consider windows within 45° of the direction, rather than anywhere on that side of this window</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> if a window was focused, <code>false</code> if there was none to focus</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.hotkey.bind([&quot;cmd&quot;, &quot;ctrl&quot;], &quot;up&quot;, () =&gt; {
+    hs.window.focusedWindow()?.focusWindowNorth({ frontmost: true })
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L454" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:454</a>
+        </div>
+    </div>
+    <div class="method" id="windowsToSouth">
+        <h3>
+<a href="#windowsToSouth">windowsToSouth(options) -> HSWindow[]</a>
+        </h3>
+
+        <div class="description"><p>The windows below this one, nearest first</p>
+<p>Windows straight ahead are preferred to nearer windows off to the side.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">windowsToSouth(options) -> HSWindow[]</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to choose the windows</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">windows</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSWindow.html">HSWindow</a>[]</td>
+    <td class="param-desc">The windows to choose from, e.g. those allowed by a window filter. Defaults to every window on screen. Windows that aren&#39;t on screen are always ignored</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frontmost</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to put windows that can be seen before windows hidden behind others</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">strict</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to only consider windows within 45° of the direction, rather than anywhere on that side of this window</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSWindow.html">HSWindow</a>[]</div>
+        <div class="return-desc">The windows below this one, nearest first</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const next = hs.window.focusedWindow()?.windowsToSouth()[0]
+if (next) console.log(&quot;Next window south: &quot; + next.title)</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L469" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:469</a>
+        </div>
+    </div>
+    <div class="method" id="focusWindowSouth">
+        <h3>
+<a href="#focusWindowSouth">focusWindowSouth(options) -> boolean</a>
+        </h3>
+
+        <div class="description"><p>Focuses the nearest window below this one</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">focusWindowSouth(options) -> boolean</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-has-fields">
+    <td class="param-name"><span class="tree-line tree-stem" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">options</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">object | null</td>
+    <td class="param-desc">How to choose the windows</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">windows</span> <span class="param-optional">optional</span></td>
+    <td class="param-type"><a href="HSWindow.html">HSWindow</a>[]</td>
+    <td class="param-desc">The windows to choose from, e.g. those allowed by a window filter. Defaults to every window on screen. Windows that aren&#39;t on screen are always ignored</td>
+</tr>
+<tr class="param-row param-field" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">frontmost</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to put windows that can be seen before windows hidden behind others</td>
+</tr>
+<tr class="param-row param-field param-group-end" style="--depth: 1">
+    <td class="param-name"><span class="tree-line tree-branch tree-last" style="--level: 1" aria-hidden="true"></span><span class="param-name-text">strict</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"><code>true</code> to only consider windows within 45° of the direction, rather than anywhere on that side of this window</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">boolean</div>
+        <div class="return-desc"><code>true</code> if a window was focused, <code>false</code> if there was none to focus</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">hs.hotkey.bind([&quot;cmd&quot;, &quot;ctrl&quot;], &quot;down&quot;, () =&gt; {
+    hs.window.focusedWindow()?.focusWindowSouth({ frontmost: true })
+})</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L483" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:483</a>
+        </div>
+    </div>
+    <div class="method" id="snapshot">
+        <h3>
+<a href="#snapshot">snapshot(keepTransparency) -> Promise&lt;HSImage&gt;</a>
+        </h3>
+
+        <div class="description"><p>Capture the current on-screen contents of this window as an image.</p>
+<p>Requires <strong>Screen Recording</strong> permission.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">snapshot(keepTransparency) -> Promise&lt;HSImage&gt;</code></pre>
+
+        <div class="card-section-label">Parameters</div>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">keepTransparency</span> <span class="param-optional">optional</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc">Whether to preserve the window&#39;s alpha channel. If <code>false</code> (the default), transparent regions are filled with an opaque black background.</td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">Promise&lt;<a href="HSImage.html">HSImage</a>&gt;</div>
+        <div class="return-desc">Resolves with the captured image, or rejects if the capture fails (e.g. permission denied, or the window could no longer be located).</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.focusedWindow()
+win.snapshot().then(img =&gt; img.saveToFile(&quot;/tmp/window.png&quot;))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L498" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:498</a>
+        </div>
+    </div>
+    <div class="method" id="axElement">
+        <h3>
+<a href="#axElement">axElement() -> HSAXElement</a>
+        </h3>
+
+        <div class="description"><p>Get the underlying AXElement</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">axElement() -> HSAXElement</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type"><a href="HSAXElement.html">HSAXElement</a></div>
+        <div class="return-desc">The accessibility element for this window</div>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">const win = hs.window.focusedWindow()
+const ax = win.axElement()</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L509" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:509</a>
+        </div>
+    </div>
+    <div class="method" id="toJSON">
+        <h3>
+<a href="#toJSON">toJSON() -> object</a>
+        </h3>
+
+        <div class="description"><p>Returns a plain object describing this window, for JSON serialisation</p>
+<p><code>JSON.stringify()</code> calls this automatically, so you rarely need to call it yourself.</p>
+</div>
+
+        <div class="card-section-label">Declaration</div>
+        <pre><code class="language-javascript">toJSON() -> {id: number, pid: number, title: string | null, application: string | null, frame: HSRect | null, isMinimized: boolean, isFullscreen: boolean, isStandard: boolean, role: string | null, subrole: string | null}</code></pre>
+
+
+        
+
+        <div class="card-section-label">Returns</div>
+        <div class="return-type">object</div>
+        <div class="return-desc">An object with the values of the window&#39;s properties of the same names, except <code>application</code>, which is the name of the window&#39;s application. Values that can&#39;t be read are <code>null</code></div>
+        <table class="params-table returns-table">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">id</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">pid</span></td>
+    <td class="param-type">number</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">title</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">application</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">frame</span></td>
+    <td class="param-type"><a href="HSRect.html">HSRect</a> | null</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">isMinimized</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">isFullscreen</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">isStandard</span></td>
+    <td class="param-type">boolean</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">role</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc"></td>
+</tr>
+<tr class="param-row param-group-end">
+    <td class="param-name"><span class="param-name-text">subrole</span></td>
+    <td class="param-type">string | null</td>
+    <td class="param-desc"></td>
+</tr>
+
+            </tbody>
+        </table>
+
+
+
+        <div class="card-section-label">Example</div>
+        <pre><code class="language-js">console.log(JSON.stringify(hs.window.focusedWindow()))</code></pre>
+
+        <div class="source-link">
+            <a href="https://github.com/Hammerspoon/Hammerspoon2/blob/main/Hammerspoon%202/Modules/hs.window/HSWindow.swift#L519" target="_blank" rel="noopener noreferrer">Hammerspoon 2/Modules/hs.window/HSWindow.swift:519</a>
+        </div>
+    </div>
+        </main>
+
+        <!-- Right TOC sidebar -->
+        <aside class="toc-sidebar" aria-label="On this page">
+            <div class="toc-label">ON THIS PAGE</div>
+            <nav id="toc-nav"></nav>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation('HSWindow');
+            generateTOC();
+            addCopyButtons();
+            initSearch();
+            initTOCObserver();
+            initNavTracking();
+        });
+    </script>
+</body>
+</html>
